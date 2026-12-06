@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kategori &amp; Harga Sampah — Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary font-body-md text-body-md antialiased">
+<div class="fixed inset-0 bg-text-primary/40 z-30 hidden lg:hidden" id="mobile-backdrop" onclick="toggleSidebar()"></div>
+<aside class="fixed left-0 top-0 h-full w-56 bg-primary-container dark:bg-primary flex flex-col justify-between p-4 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-surface-tint flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</div>
+<div class="leading-tight">
+<div class="text-title-lg font-title-lg text-on-primary dark:text-on-primary">Bank Sampah</div>
+<div class="text-caption font-caption text-on-primary-container">Digital</div>
+</div>
+</div>
+<nav aria-label="Menu Utama" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+<span>Setoran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Penarikan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Nasabah</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary text-on-primary dark:text-on-primary font-bold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">sell</span>
+<span>Harga Sampah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-surface-tint/40">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-8 h-8 rounded-full bg-surface-tint flex items-center justify-center text-on-primary text-label-md font-label-md">AD</div>
+<div class="min-w-0">
+<p class="text-label-md font-label-md text-on-primary truncate">Admin Pusat</p>
+<p class="text-caption font-caption text-on-primary-container truncate">admin@banksampah.id</p>
+</div>
+</div>
+</div>
+</aside>
+<div class="lg:pl-56 min-h-screen flex flex-col">
+<header class="sticky top-0 w-full h-16 bg-card-surface dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant flex items-center justify-between px-4 lg:px-6 z-20">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-lg font-title-lg text-text-primary dark:text-inverse-on-surface font-bold tracking-tight">Bank Sampah Digital</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="h-9 w-56 md:w-64 pl-9 pr-3 rounded-lg bg-page-bg border border-border-subtle text-body-sm font-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="search-input" placeholder="Cari kategori sampah..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover border border-border-subtle" data-alt="Portrait of a friendly Indonesian female administrator in smart casual attire, smiling warmly against a bright, clean modern office background with soft natural daylight and subtle green plant accents, matching a minimalist corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlobM4fS5YZQgm2xSHX_I2iFOCDDqR_JKRvqumf91CqEZkR2jfRy8q5oxdyus6Sgn4KGBDS0bP7NlWi345ay_HEb2K7gOMQ99f2EVXGbIDAPbmmF-aUJAhGC_8pzeloQFcFyHX6np73Mt7kDO_1TB7pnDQNUjBmtZhrw4DDG4iYRCKJ93cTQHRbiwNoiaiYlEEPKHFzK9eGEdDSX45VTz-L7VMzCORaKr1EXnoy2U"/>
+</div>
+</header>
+<main class="flex-1 p-4 lg:p-6 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-headline-lg-mobile lg:text-headline-md font-headline-md text-text-primary">Kategori &amp; Harga Sampah</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-1">Kelola daftar kategori sampah, satuan berat, dan pembaruan harga beli per kilogram.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:bg-primary-container transition-colors duration-200 shrink-0" onclick="openNewCategory()" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Tambah Kategori</span>
+</button>
+</div>
+<div class="flex items-start gap-3 p-4 rounded-xl bg-status-processing-bg text-status-processing-text border border-status-processing-text/15">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">info</span>
+<p class="text-body-md font-body-md">
+<span class="font-semibold">Informasi Kebijakan Harga:</span> Perubahan harga hanya berlaku untuk setoran baru setelah tanggal mulai berlaku. Transaksi lama tetap menggunakan harga saat transaksi dicatat.
+        </p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<section class="xl:col-span-8 bg-card-surface rounded-xl border border-border-subtle shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden">
+<div class="p-5 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Daftar Kategori Sampah</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Klik "Edit Harga" pada baris kategori untuk memperbarui tarif di panel editor.</p>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-page-bg border border-border-subtle text-label-md font-label-md text-text-secondary">
+              5 Kategori Terdaftar
+            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle">
+<th class="py-3 px-4 text-label-md font-label-md text-text-secondary uppercase tracking-wider">Nama Kategori</th>
+<th class="py-3 px-4 text-label-md font-label-md text-text-secondary uppercase tracking-wider">Satuan</th>
+<th class="py-3 px-4 text-label-md font-label-md text-text-secondary uppercase tracking-wider">Harga Saat Ini</th>
+<th class="py-3 px-4 text-label-md font-label-md text-text-secondary uppercase tracking-wider">Tanggal Mulai Berlaku</th>
+<th class="py-3 px-4 text-label-md font-label-md text-text-secondary uppercase tracking-wider">Status</th>
+<th class="py-3 px-4 text-label-md font-label-md text-text-secondary uppercase tracking-wider text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle" id="category-table-body">
+<tr class="hover:bg-page-bg/60 transition-colors" data-id="1">
+<td class="py-3.5 px-4 text-body-md font-body-md font-medium text-text-primary">Botol Plastik PET</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary">kg</td>
+<td class="py-3.5 px-4 text-body-md font-body-md font-semibold text-text-primary tabular-nums">Rp 4.500</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary tabular-nums">01 Feb 2025</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-label-md bg-status-approved-bg text-status-approved-text">Aktif</span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
+<button class="text-label-md font-label-md text-secondary hover:underline" onclick="selectCategory(1)" type="button">Edit Harga</button>
+<button class="text-label-md font-label-md text-danger hover:underline" onclick="toggleStatus(1)" type="button">Nonaktifkan</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors" data-id="2">
+<td class="py-3.5 px-4 text-body-md font-body-md font-medium text-text-primary">Kardus Kering</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary">kg</td>
+<td class="py-3.5 px-4 text-body-md font-body-md font-semibold text-text-primary tabular-nums">Rp 2.200</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary tabular-nums">15 Jan 2025</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-label-md bg-status-approved-bg text-status-approved-text">Aktif</span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
+<button class="text-label-md font-label-md text-secondary hover:underline" onclick="selectCategory(2)" type="button">Edit Harga</button>
+<button class="text-label-md font-label-md text-danger hover:underline" onclick="toggleStatus(2)" type="button">Nonaktifkan</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors" data-id="3">
+<td class="py-3.5 px-4 text-body-md font-body-md font-medium text-text-primary">Kaleng Aluminium</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary">kg</td>
+<td class="py-3.5 px-4 text-body-md font-body-md font-semibold text-text-primary tabular-nums">Rp 14.000</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary tabular-nums">01 Feb 2025</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-label-md bg-status-approved-bg text-status-approved-text">Aktif</span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
+<button class="text-label-md font-label-md text-secondary hover:underline" onclick="selectCategory(3)" type="button">Edit Harga</button>
+<button class="text-label-md font-label-md text-danger hover:underline" onclick="toggleStatus(3)" type="button">Nonaktifkan</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors" data-id="4">
+<td class="py-3.5 px-4 text-body-md font-body-md font-medium text-text-primary">Botol Kaca</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary">kg</td>
+<td class="py-3.5 px-4 text-body-md font-body-md font-semibold text-text-primary tabular-nums">Rp 1.800</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-text-secondary tabular-nums">10 Des 2024</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-label-md bg-status-inactive-bg text-status-inactive-text">Nonaktif</span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
+<button class="text-label-md font-label-md text-secondary hover:underline" onclick="selectCategory(4)" type="button">Edit Harga</button>
+<button class="text-label-md font-label-md text-secondary hover:underline" onclick="toggleStatus(4)" type="button">Aktifkan</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<aside class="xl:col-span-4 bg-card-surface rounded-xl border border-border-subtle shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-6 space-y-5">
+<div class="flex items-start justify-between gap-2 pb-4 border-b border-border-subtle">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Editor Harga Kategori</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Perbarui tarif beli dan tanggal berlaku.</p>
+</div>
+<span class="material-symbols-outlined text-secondary">edit_note</span>
+</div>
+<form class="space-y-4" id="price-editor-form" onsubmit="savePrice(event)">
+<div>
+<label class="block text-label-md font-label-md text-text-secondary mb-1.5">Kategori Dipilih</label>
+<input class="w-full h-10 px-3 rounded-lg bg-page-bg border border-border-subtle text-body-md font-body-md font-medium text-text-primary focus:outline-none" id="editor-category-name" readonly="" type="text" value="Botol Plastik PET"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="editor-new-price">Harga Baru (Rp / kg)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-body-md font-body-md text-text-secondary">Rp</span>
+<input class="w-full h-10 pl-10 pr-3 rounded-lg bg-card-surface border border-border-subtle text-body-md font-body-md text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="editor-new-price" min="0" required="" step="100" type="number" value="4500"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-text-primary mb-1.5" for="editor-effective-date">Tanggal Mulai Berlaku</label>
+<input class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle text-body-md font-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="editor-effective-date" required="" type="date" value="2025-02-01"/>
+</div>
+<div class="pt-2 flex flex-col gap-2.5">
+<button class="w-full h-10 px-4 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:bg-primary-container transition-colors duration-200" type="submit">
+                Simpan Harga
+              </button>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="h-10 px-4 rounded-lg bg-card-surface border border-border-subtle text-text-primary text-label-lg font-label-lg hover:bg-page-bg transition-colors duration-200" onclick="resetEditor()" type="button">
+                  Batal
+                </button>
+<button class="h-10 px-4 rounded-lg bg-danger text-on-error text-label-lg font-label-lg hover:bg-error transition-colors duration-200" onclick="deactivateSelected()" type="button">
+                  Nonaktifkan
+                </button>
+</div>
+</div>
+</form>
+<div class="hidden p-3 rounded-lg bg-status-approved-bg text-status-approved-text text-body-sm font-body-sm" id="editor-feedback">
+            Harga kategori berhasil diperbarui.
+          </div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    const categories = {
+      1: { name: "Botol Plastik PET", price: 4500, date: "2025-02-01", displayDate: "01 Feb 2025", active: true },
+      2: { name: "Kardus Kering", price: 2200, date: "2025-01-15", displayDate: "15 Jan 2025", active: true },
+      3: { name: "Kaleng Aluminium", price: 14000, date: "2025-02-01", displayDate: "01 Feb 2025", active: true },
+      4: { name: "Botol Kaca", price: 1800, date: "2024-12-10", displayDate: "10 Des 2024", active: false }
+    };
+
+    let selectedId = 1;
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("mobile-backdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function selectCategory(id) {
+      selectedId = id;
+      const cat = categories[id];
+      document.getElementById("editor-category-name").value = cat.name;
+      document.getElementById("editor-new-price").value = cat.price;
+      document.getElementById("editor-effective-date").value = cat.date;
+      document.getElementById("editor-feedback").classList.add("hidden");
+    }
+
+    function savePrice(e) {
+      e.preventDefault();
+      const cat = categories[selectedId];
+      const newPrice = Number(document.getElementById("editor-new-price").value);
+      const newDate = document.getElementById("editor-effective-date").value;
+      cat.price = newPrice;
+      cat.date = newDate;
+
+      const row = document.querySelector(`tr[data-id="${selectedId}"]`);
+      if (row) {
+        row.children[2].textContent = formatRupiah(newPrice);
+        row.children[3].textContent = newDate;
+      }
+
+      const feedback = document.getElementById("editor-feedback");
+      feedback.textContent = `Harga ${cat.name} diperbarui menjadi ${formatRupiah(newPrice)}.`;
+      feedback.classList.remove("hidden");
+    }
+
+    function toggleStatus(id) {
+      const cat = categories[id];
+      cat.active = !cat.active;
+      const row = document.querySelector(`tr[data-id="${id}"]`);
+      if (row) {
+        const badgeCell = row.children[4];
+        const actionBtn = row.children[5].querySelectorAll("button")[1];
+        if (cat.active) {
+          badgeCell.innerHTML = '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-label-md bg-status-approved-bg text-status-approved-text">Aktif</span>';
+          actionBtn.textContent = "Nonaktifkan";
+          actionBtn.className = "text-label-md font-label-md text-danger hover:underline";
+        } else {
+          badgeCell.innerHTML = '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-label-md bg-status-inactive-bg text-status-inactive-text">Nonaktif</span>';
+          actionBtn.textContent = "Aktifkan";
+          actionBtn.className = "text-label-md font-label-md text-secondary hover:underline";
+        }
+      }
+    }
+
+    function deactivateSelected() {
+      if (categories[selectedId].active) {
+        toggleStatus(selectedId);
+      }
+    }
+
+    function resetEditor() {
+      selectCategory(selectedId);
+    }
+
+    function openNewCategory() {
+      document.getElementById("editor-category-name").removeAttribute("readonly");
+      document.getElementById("editor-category-name").value = "";
+      document.getElementById("editor-category-name").placeholder = "Masukkan nama kategori baru";
+      document.getElementById("editor-new-price").value = "";
+      document.getElementById("editor-category-name").focus();
+    }
+  </script>
+</body></html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Nasabah - Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 w-full h-16 bg-card-surface shadow-sm flex items-center justify-between px-4 md:px-6 transition-colors duration-200">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+</div>
+<span class="font-title-lg text-title-lg text-text-primary font-bold tracking-tight">Bank Sampah Digital</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<div class="hidden sm:flex items-center bg-page-bg border border-border-subtle rounded-lg px-3 h-10 w-56 md:w-64 focus-within:ring-2 focus-within:ring-secondary/20 focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-text-secondary text-[18px] mr-2">search</span>
+<input class="bg-transparent border-none p-0 w-full font-body-md text-body-md text-text-primary placeholder-text-secondary focus:ring-0" id="globalSearch" placeholder="Cari transaksi..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="relative w-10 h-10 rounded-full flex items-center justify-center text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-border-subtle" data-alt="A warm, friendly portrait of an Indonesian woman in her late thirties wearing a neat pastel hijab and casual modest attire, smiling softly in a bright natural indoor setting. Clean modern corporate light-mode aesthetic with soft white and warm gray background tones, crisp lighting, and natural skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkxc2jUXtQZK4nQAv5zwk41uR6LRX164TNaIpnE-SpJdABdoaPhw3TvQZqubRopSIAmWTe-3qkS2Lrt2YTLgcEiRxK7xl3qwX6pEV2EnetZWmBdOQ9GToE4OOh_fZWUfTWarXIgjIDpmI5WesSq7h3JMnTdmhf2gbdgvhk-r0DP4do2lnmuvAfRxMFzOeel5Kkl7dB9hYh0oPKzp08mddhX2_Wr9Fl_qC8oCAb25Q"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+<!-- Greeting & Action Header -->
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary">Halo, Siti Aminah (BSD-0142)</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Pantau saldo tabungan, riwayat setoran sampah, dan status penarikan Anda secara real-time.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="h-10 px-4 rounded-lg bg-card-surface border border-border-subtle text-text-primary font-label-lg text-label-lg inline-flex items-center gap-2 hover:bg-page-bg transition-colors duration-200" id="btnDownload" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh Bukti</span>
+</button>
+<a class="h-10 px-4 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg inline-flex items-center gap-2 hover:bg-primary-container transition-colors duration-200" href="#aktivitas-terbaru">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Lihat Riwayat</span>
+</a>
+</div>
+</section>
+<!-- 3 Summary Cards (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Saldo Tabungan Anda (Highlighted) -->
+<div class="bg-primary-container text-on-primary rounded-xl p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-primary-fixed">Saldo Tabungan Anda</p>
+<p class="font-headline-md text-headline-md text-on-primary tabular-nums mt-2">Rp 325.000</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary/40 flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-tint/40 flex items-center justify-between">
+<span class="font-caption text-caption text-primary-fixed-dim">Status Akun: Aktif</span>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+            Siap Tarik
+          </span>
+</div>
+</div>
+<!-- Card 2: Total Berat Sampah Disetor -->
+<div class="bg-card-surface border border-border-subtle rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Total Berat Sampah Disetor</p>
+<p class="font-headline-md text-headline-md text-text-primary tabular-nums mt-2">42,5 kg</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">recycling</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-border-subtle flex items-center justify-between">
+<span class="font-caption text-caption text-text-secondary">Akumulasi sejak Jan 2025</span>
+<span class="font-label-md text-label-md text-status-approved-text">+5,2 kg bulan ini</span>
+</div>
+</div>
+<!-- Card 3: Total Penarikan -->
+<div class="bg-card-surface border border-border-subtle rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Total Penarikan</p>
+<p class="font-headline-md text-headline-md text-text-primary tabular-nums mt-2">Rp 100.000</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-page-bg border border-border-subtle flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-border-subtle flex items-center justify-between">
+<span class="font-caption text-caption text-text-secondary">Penarikan berhasil dicairkan</span>
+<span class="font-label-md text-label-md text-text-primary">2 transaksi</span>
+</div>
+</div>
+</section>
+<!-- Aktivitas Setoran & Penarikan Terbaru -->
+<section class="bg-card-surface border border-border-subtle rounded-xl shadow-sm overflow-hidden" id="aktivitas-terbaru">
+<div class="p-5 md:p-6 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Aktivitas Setoran &amp; Penarikan Terbaru</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Daftar transaksi pribadi Anda beserta status verifikasi petugas.</p>
+</div>
+<div class="flex items-center gap-2">
+<select class="h-10 rounded-lg border border-border-subtle bg-card-surface px-3 font-body-md text-body-md text-text-primary focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="filterStatus">
+<option value="ALL">Semua Status</option>
+<option value="Disetujui">Disetujui</option>
+<option value="Menunggu">Menunggu</option>
+<option value="Ditolak">Ditolak</option>
+<option value="Dibatalkan">Dibatalkan</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle">
+<th class="py-3.5 px-6 font-label-md text-label-md text-text-secondary uppercase">Tanggal</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-text-secondary uppercase">Rincian Kategori &amp; Berat (kg)</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-text-secondary uppercase">Nilai (Rp)</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-text-secondary uppercase">Status</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-text-secondary uppercase text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle" id="transactionTableBody">
+<!-- Row 1: Penarikan Menunggu (has Batalkan Pengajuan button) -->
+<tr class="hover:bg-page-bg/60 transition-colors" data-status="Menunggu">
+<td class="py-4 px-6 font-body-md text-body-md text-text-primary whitespace-nowrap">18 Feb 2025</td>
+<td class="py-4 px-6">
+<p class="font-label-lg text-label-lg text-text-primary">Pengajuan Penarikan Saldo</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Transfer Bank BRI (**** 4821) • -</p>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-text-primary tabular-nums whitespace-nowrap">Rp 75.000</td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-pending-bg text-status-pending-text">Menunggu</span>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<button class="h-9 px-3.5 rounded-lg bg-danger text-on-error font-label-md text-label-md hover:opacity-90 transition-opacity" onclick="cancelWithdrawal(this)" type="button">
+                  Batalkan Pengajuan
+                </button>
+</td>
+</tr>
+<!-- Row 2: Setoran Disetujui -->
+<tr class="hover:bg-page-bg/60 transition-colors" data-status="Disetujui">
+<td class="py-4 px-6 font-body-md text-body-md text-text-primary whitespace-nowrap">15 Feb 2025</td>
+<td class="py-4 px-6">
+<p class="font-label-lg text-label-lg text-text-primary">Setoran Sampah Terpilah</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Plastik PET (3,5 kg), Kardus (2,0 kg) • 5,5 kg</p>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-status-approved-text tabular-nums whitespace-nowrap">+ Rp 24.500</td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-approved-bg text-status-approved-text">Disetujui</span>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap font-body-sm text-body-sm text-text-secondary">-</td>
+</tr>
+<!-- Row 3: Penarikan Disetujui -->
+<tr class="hover:bg-page-bg/60 transition-colors" data-status="Disetujui">
+<td class="py-4 px-6 font-body-md text-body-md text-text-primary whitespace-nowrap">10 Feb 2025</td>
+<td class="py-4 px-6">
+<p class="font-label-lg text-label-lg text-text-primary">Penarikan Tunai</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Loket Bank Sampah • -</p>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-text-primary tabular-nums whitespace-nowrap">Rp 100.000</td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-approved-bg text-status-approved-text">Disetujui</span>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap font-body-sm text-body-sm text-text-secondary">-</td>
+</tr>
+<!-- Row 4: Setoran Ditolak -->
+<tr class="hover:bg-page-bg/60 transition-colors" data-status="Ditolak">
+<td class="py-4 px-6 font-body-md text-body-md text-text-primary whitespace-nowrap">05 Feb 2025</td>
+<td class="py-4 px-6">
+<p class="font-label-lg text-label-lg text-text-primary">Setoran Sampah Terpilah</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Kertas Campur Basah • 1,8 kg</p>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-text-secondary tabular-nums whitespace-nowrap">Rp 0</td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-rejected-bg text-status-rejected-text">Ditolak</span>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap font-body-sm text-body-sm text-text-secondary">-</td>
+</tr>
+<!-- Row 5: Penarikan Dibatalkan -->
+<tr class="hover:bg-page-bg/60 transition-colors" data-status="Dibatalkan">
+<td class="py-4 px-6 font-body-md text-body-md text-text-primary whitespace-nowrap">28 Jan 2025</td>
+<td class="py-4 px-6">
+<p class="font-label-lg text-label-lg text-text-primary">Pengajuan Penarikan Saldo</p>
+<p class="font-body-sm text-body-sm text-text-secondary">Dibatalkan oleh nasabah • -</p>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-text-secondary tabular-nums whitespace-nowrap">Rp 50.000</td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-inactive-bg text-status-inactive-text">Dibatalkan</span>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap font-body-sm text-body-sm text-text-secondary">-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-primary-container text-on-primary px-4 py-3 rounded-lg shadow-lg font-body-md text-body-md" id="toast">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span id="toastMessage">Berhasil diperbarui.</span>
+</div>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function cancelWithdrawal(button) {
+      const row = button.closest('tr');
+      const badge = row.querySelector('.status-badge');
+      badge.textContent = 'Dibatalkan';
+      badge.className = 'status-badge inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-inactive-bg text-status-inactive-text';
+      row.setAttribute('data-status', 'Dibatalkan');
+      button.parentElement.innerHTML = '<span class="font-body-sm text-body-sm text-text-secondary">-</span>';
+      showToast('Pengajuan penarikan berhasil dibatalkan.');
+    }
+
+    document.getElementById('btnDownload').addEventListener('click', () => {
+      showToast('Bukti transaksi nasabah sedang diunduh (PDF).');
+    });
+
+    const filterSelect = document.getElementById('filterStatus');
+    const searchInput = document.getElementById('globalSearch');
+    const rows = document.querySelectorAll('#transactionTableBody tr');
+
+    function applyFilters() {
+      const status = filterSelect.value;
+      const query = searchInput ? searchInput.value.toLowerCase() : '';
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        const text = row.textContent.toLowerCase();
+        const matchesStatus = status === 'ALL' || rowStatus === status;
+        const matchesQuery = text.includes(query);
+        row.style.display = (matchesStatus && matchesQuery) ? '' : 'none';
+      });
+    }
+
+    filterSelect.addEventListener('change', applyFilters);
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+  </script>
+</body></html>

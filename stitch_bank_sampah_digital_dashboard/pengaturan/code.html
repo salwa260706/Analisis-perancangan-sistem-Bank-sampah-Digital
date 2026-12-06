@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengaturan - Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary font-body-md text-body-md antialiased min-h-screen">
+<!-- Mobile Drawer Backdrop -->
+<div class="fixed inset-0 bg-text-primary/40 z-40 hidden lg:hidden" id="drawer-backdrop" onclick="toggleDrawer()"></div>
+<!-- SideNavBar (220px / w-56) -->
+<aside class="fixed left-0 top-0 h-full w-56 bg-primary-container dark:bg-primary flex flex-col justify-between p-4 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-surface-tint flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined" data-icon="recycling">recycling</span>
+</div>
+<div class="leading-tight">
+<div class="text-title-lg font-title-lg text-on-primary dark:text-on-primary">Bank Sampah</div>
+<div class="text-caption font-caption text-on-primary-container">Digital</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Menu Utama" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="recycling">recycling</span>
+<span>Setoran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span>Penarikan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span>Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Nasabah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="sell">sell</span>
+<span>Harga Sampah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary text-on-primary dark:text-on-primary font-bold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Unit Info -->
+<div class="px-3 py-3 rounded-lg bg-primary/60 text-on-primary-container text-caption font-caption">
+<div class="text-on-primary font-label-md text-label-md">Unit Aktif</div>
+<div class="mt-0.5 truncate">Bank Sampah Melati RW 05</div>
+</div>
+</aside>
+<!-- Main Shell -->
+<div class="lg:pl-56 flex flex-col min-h-screen">
+<!-- TopNavBar (64px / h-16) -->
+<header class="sticky top-0 z-30 w-full h-16 bg-card-surface dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant flex items-center justify-between px-4 sm:px-6">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" onclick="toggleDrawer()" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-title-lg font-title-lg text-text-primary dark:text-inverse-on-surface tracking-tight">Bank Sampah Digital</span>
+</div>
+<!-- Right Cluster: Search, Notifications, Profile -->
+<div class="flex items-center gap-3">
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-page-bg border border-border-subtle text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" placeholder="Cari pengaturan..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-subtle">
+<img class="w-9 h-9 rounded-full object-cover border border-border-subtle" data-alt="Portrait of a friendly Indonesian community administrator in a bright, clean modern office setting. Soft natural daylight, warm neutral background, minimalist corporate aesthetic with subtle deep green and teal accents, high-key light mode photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXJm_EOZooZkcfzzv7YPgIDsokphIbsoifS6G6buc74lH0obvFwZLV8ySqaRk3snQZu483vent1-AZlsmX92xICjoSkMXxgr4gQ17u_8qQ4cmfGSZ5UERv5rrKPBYjQdxMlV2KvcTvr-p-L8DkL_HmZm58tU_exw65-nhHwoQW9gkf9U7nm4q_Sv9qHv4RjW3e8nOFYhVm_k2t7Nj8pOxVbcAKFbcX6Xwp3l1Fzf0"/>
+<div class="hidden sm:block text-left">
+<div class="text-label-md font-label-md text-text-primary">Siti Rahmawati</div>
+<div class="text-caption font-caption text-text-secondary">Admin Unit</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+<!-- Page Header -->
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Pengaturan</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-1">Kelola profil pengguna, keamanan PIN, dan preferensi unit Bank Sampah Digital.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-approved-bg text-status-approved-text text-label-md font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-status-approved-text"></span>
+            Sistem Aktif
+          </span>
+</div>
+</div>
+<!-- Settings Form -->
+<form class="space-y-6" id="settings-form" onsubmit="handleSave(event)">
+<!-- Bento Grid: Top Row (Profil Pengguna + Keamanan Akun) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- 1) Kartu "Profil Pengguna" -->
+<section class="lg:col-span-7 bg-card-surface rounded-xl border border-border-subtle card-shadow p-6">
+<div class="flex items-start justify-between gap-4 mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Profil Pengguna</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Informasi identitas akun dan peran Anda di unit bank sampah.</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-approved-bg text-status-approved-text text-label-md font-label-md shrink-0">
+                Aktif
+              </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="sm:col-span-2">
+<label class="block text-label-lg font-label-lg text-text-primary mb-1.5" for="nama-lengkap">Nama Lengkap</label>
+<input class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="nama-lengkap" type="text" value="Siti Rahmawati"/>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-text-primary mb-1.5" for="nomor-telepon">Nomor Telepon / Login</label>
+<input class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle text-body-md text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="nomor-telepon" type="tel" value="0812-3456-7890"/>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-text-primary mb-1.5" for="peran">Peran</label>
+<select class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="peran">
+<option selected="" value="Admin">Admin</option>
+<option value="Petugas">Petugas</option>
+<option value="Nasabah">Nasabah</option>
+</select>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-label-lg font-label-lg text-text-primary mb-1.5" for="email-opsional">
+                  Email <span class="text-text-secondary font-body-sm text-body-sm">(opsional)</span>
+</label>
+<input class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="email-opsional" placeholder="contoh@email.com" type="email" value="siti.rahmawati@banksampahmelati.id"/>
+</div>
+</div>
+</section>
+<!-- 2) Kartu "Keamanan Akun" -->
+<section class="lg:col-span-5 bg-card-surface rounded-xl border border-border-subtle card-shadow p-6 flex flex-col justify-between">
+<div>
+<div class="mb-5">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Keamanan Akun</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Perbarui PIN keamanan untuk melindungi akses transaksi.</p>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-label-lg font-label-lg text-text-primary mb-1.5" for="ubah-pin">Ubah PIN</label>
+<div class="relative">
+<input class="w-full h-10 pl-3 pr-10 rounded-lg bg-card-surface border border-border-subtle text-body-md text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="ubah-pin" maxlength="6" placeholder="Masukkan 6 digit PIN baru" type="password"/>
+<button aria-label="Tampilkan PIN" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary" onclick="togglePin('ubah-pin', this)" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-text-primary mb-1.5" for="konfirmasi-pin">Konfirmasi PIN Baru</label>
+<div class="relative">
+<input class="w-full h-10 pl-3 pr-10 rounded-lg bg-card-surface border border-border-subtle text-body-md text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="konfirmasi-pin" maxlength="6" placeholder="Ulangi 6 digit PIN baru" type="password"/>
+<button aria-label="Tampilkan konfirmasi PIN" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary" onclick="togglePin('konfirmasi-pin', this)" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-5 p-3 rounded-lg bg-page-bg border border-border-subtle flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5" data-icon="info">info</span>
+<p class="text-caption font-caption text-text-secondary">Gunakan kombinasi 6 angka yang unik dan hindari tanggal lahir untuk keamanan optimal.</p>
+</div>
+</section>
+</div>
+<!-- 3) Kartu "Preferensi Aplikasi" -->
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-6">
+<div class="mb-5">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Preferensi Aplikasi</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Atur notifikasi dan lihat informasi unit bank sampah yang terhubung.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+<!-- Notifikasi Email (opsional) -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-page-bg border border-border-subtle">
+<div class="pr-4">
+<div class="text-label-lg font-label-lg text-text-primary">Notifikasi Email <span class="text-text-secondary font-body-sm text-body-sm">(opsional)</span></div>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Terima ringkasan setoran harian dan laporan bulanan melalui email.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-border-subtle rounded-full peer peer-focus:ring-2 peer-focus:ring-secondary/20 peer-checked:bg-secondary after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-card-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+<!-- Informasi Unit Bank Sampah -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-page-bg border border-border-subtle">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</div>
+<div>
+<div class="text-label-md font-label-md text-text-secondary">Informasi Unit Bank Sampah</div>
+<div class="text-title-lg font-title-lg text-text-primary">Bank Sampah Melati RW 05</div>
+<div class="text-caption font-caption text-text-secondary mt-0.5">Kelurahan Sukamaju • Terverifikasi</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Bar & Admin Danger Zone -->
+<div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
+<!-- Danger Action (Admin Only) -->
+<div class="flex items-center gap-3">
+<button class="h-10 px-4 rounded-lg bg-danger text-on-error text-label-lg font-label-lg hover:opacity-90 transition-opacity duration-200 inline-flex items-center justify-center gap-2" onclick="confirmDeactivate()" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_off">person_off</span>
+<span>Nonaktifkan Akun</span>
+</button>
+<span class="text-caption font-caption text-text-secondary hidden md:inline">Khusus untuk admin yang berwenang</span>
+</div>
+<!-- Primary & Secondary Actions -->
+<div class="flex items-center justify-end gap-3">
+<button class="h-10 px-4 rounded-lg bg-card-surface border border-border-subtle text-text-primary text-label-lg font-label-lg hover:bg-page-bg transition-colors duration-200" onclick="resetForm()" type="button">
+              Batal
+            </button>
+<button class="h-10 px-5 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:opacity-95 transition-opacity duration-200 inline-flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Simpan Perubahan</span>
+</button>
+</div>
+</div>
+</form>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg card-shadow" id="toast">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span id="toast-message">Perubahan berhasil disimpan.</span>
+</div>
+<script>
+    function toggleDrawer() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawer-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function togglePin(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function handleSave(event) {
+      event.preventDefault();
+      const pin = document.getElementById('ubah-pin').value;
+      const confirmPin = document.getElementById('konfirmasi-pin').value;
+      if (pin && pin !== confirmPin) {
+        showToast('Konfirmasi PIN baru tidak cocok.');
+        return;
+      }
+      showToast('Perubahan pengaturan berhasil disimpan.');
+    }
+
+    function resetForm() {
+      document.getElementById('settings-form').reset();
+      showToast('Perubahan dibatalkan.');
+    }
+
+    function confirmDeactivate() {
+      showToast('Konfirmasi admin diperlukan untuk menonaktifkan akun.');
+    }
+  </script>
+</body></html>

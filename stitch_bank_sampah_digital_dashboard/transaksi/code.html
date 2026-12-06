@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aktivitas Transaksi - Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .modal-shadow {
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary font-body-md text-body-md antialiased">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-text-primary/40 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-56 bg-primary-container dark:bg-primary flex flex-col justify-between p-4 z-50 -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-surface-tint flex items-center justify-center shrink-0">
+<span aria-label="Bank Sampah Digital logo" class="material-symbols-outlined text-on-primary text-xl">recycling</span>
+</div>
+<div class="leading-tight">
+<div class="text-title-lg font-title-lg text-on-primary dark:text-on-primary">Bank Sampah</div>
+<div class="font-caption text-caption text-on-primary-container">Digital</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">recycling</span>
+<span>Setoran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Penarikan</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary text-on-primary dark:text-on-primary font-bold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span>Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span>Nasabah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">sell</span>
+<span>Harga Sampah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-4 border-t border-surface-tint/40">
+<div class="px-3 py-2 rounded-lg bg-primary/50">
+<p class="font-caption text-caption text-on-primary-container">Unit Layanan</p>
+<p class="font-label-lg text-label-lg text-on-primary">BSU Melati Bersih</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="lg:pl-56 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 w-full h-16 bg-card-surface dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant flex items-center justify-between px-4 md:px-6">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-lg font-title-lg text-text-primary dark:text-inverse-on-surface tracking-tight">Bank Sampah Digital</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Global Search Bar on Right -->
+<div class="hidden sm:flex items-center relative w-64">
+<span class="material-symbols-outlined text-text-secondary text-lg absolute left-3 pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-page-bg border border-border-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" placeholder="Cari transaksi atau nasabah..." type="text"/>
+</div>
+<!-- Notification Action -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<!-- Profile Avatar -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-subtle">
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-border-subtle" data-alt="A clean, modern portrait photograph of a friendly Indonesian community bank administrator in smart-casual attire, smiling warmly against a soft, bright neutral light-gray background. High-key natural lighting, crisp focus, minimalist corporate aesthetic with subtle deep-green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMIbmS-taxF9OKHZD4amnyQwFGbGB0lUZ-NwfLwFYMnMKW0fukb9pwMNMHJHLUL6oAEuCI-KeEoMLiLVCTCYQBNicSeA7eAbIrZBgkrZ5xb__tGUawLqbxuAdntWrf2ZDqbSJh0IP6Zq-r3trSLfB-sHWlO-H_2WA2WkZy2vMvM3CMMPbDWZKveAN1vqFxja-5sfN9Rt4TEkfuZa0AWm5RiOFGVmsg6yFKnLbaq0s"/>
+<div class="hidden md:block leading-tight">
+<p class="font-label-lg text-label-lg text-text-primary">Rizky Pratama</p>
+<p class="font-caption text-caption text-text-secondary">Admin Petugas</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 md:p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- Page Header & Quick Metrics -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Aktivitas Transaksi</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Pantau seluruh riwayat setoran sampah dan penarikan saldo nasabah secara transparan.</p>
+</div>
+<!-- Compact Summary Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="bg-card-surface rounded-xl border border-border-subtle px-4 py-3 card-shadow flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-status-approved-bg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-status-approved-text">arrow_downward</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Total Setoran</p>
+<p class="font-title-lg text-title-lg text-text-primary tabular-nums">Rp 14.850.000</p>
+</div>
+</div>
+<div class="bg-card-surface rounded-xl border border-border-subtle px-4 py-3 card-shadow flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-status-processing-bg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-status-processing-text">arrow_upward</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Total Penarikan</p>
+<p class="font-title-lg text-title-lg text-text-primary tabular-nums">Rp 6.200.000</p>
+</div>
+</div>
+<div class="bg-card-surface rounded-xl border border-border-subtle px-4 py-3 card-shadow flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-status-pending-bg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-status-pending-text">schedule</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Menunggu Persetujuan</p>
+<p class="font-title-lg text-title-lg text-text-primary tabular-nums">2 Transaksi</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Compact Filter Card -->
+<section aria-label="Filter Transaksi" class="bg-card-surface rounded-xl border border-border-subtle p-5 card-shadow">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<!-- Pencarian -->
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1.5" for="filter-search">Pencarian</label>
+<div class="relative">
+<span class="material-symbols-outlined text-text-secondary text-lg absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="filter-search" placeholder="Nama nasabah / petugas..." type="text"/>
+</div>
+</div>
+<!-- Rentang Tanggal -->
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1.5" for="filter-date">Rentang Tanggal</label>
+<input class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="filter-date" type="date" value="2025-02-18"/>
+</div>
+<!-- Filter Nasabah -->
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1.5" for="filter-nasabah">Nasabah</label>
+<select class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="filter-nasabah">
+<option value="">Semua Nasabah</option>
+<option value="Siti Aminah">Siti Aminah</option>
+<option value="Budi Santoso">Budi Santoso</option>
+<option value="Dewi Lestari">Dewi Lestari</option>
+<option value="Ahmad Fauzi">Ahmad Fauzi</option>
+<option value="Rina Wijaya">Rina Wijaya</option>
+<option value="Hendra Kusuma">Hendra Kusuma</option>
+</select>
+</div>
+<!-- Filter Kategori Sampah -->
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1.5" for="filter-kategori">Kategori Sampah</label>
+<select class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="filter-kategori">
+<option value="">Semua Kategori</option>
+<option value="Plastik PET">Plastik PET</option>
+<option value="Kardus &amp; Kertas">Kardus &amp; Kertas</option>
+<option value="Logam &amp; Kaleng">Logam &amp; Kaleng</option>
+<option value="Minyak Jelantah">Minyak Jelantah</option>
+<option value="Penarikan Saldo">Penarikan Saldo</option>
+</select>
+</div>
+<!-- Filter Status -->
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1.5" for="filter-status">Status</label>
+<select class="w-full h-10 px-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="filter-status">
+<option value="">Semua</option>
+<option value="Disetujui">Disetujui</option>
+<option value="Menunggu">Menunggu</option>
+<option value="Ditolak">Ditolak</option>
+<option value="Dibatalkan">Dibatalkan</option>
+</select>
+</div>
+</div>
+<!-- Filter Action Buttons -->
+<div class="flex flex-wrap items-center justify-end gap-3 mt-4 pt-4 border-t border-border-subtle">
+<button class="h-10 px-3.5 rounded-lg bg-card-surface border border-border-subtle font-label-lg text-label-lg text-text-primary hover:bg-page-bg transition-colors duration-200 inline-flex items-center gap-2" id="btn-reset" type="button">
+<span class="material-symbols-outlined text-lg">restart_alt</span>
+<span>Reset Filter</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:opacity-90 transition-opacity duration-200 inline-flex items-center gap-2" id="btn-export" type="button">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Ekspor</span>
+</button>
+</div>
+</section>
+<!-- Activity Table Card -->
+<section aria-label="Tabel Aktivitas Transaksi" class="bg-card-surface rounded-xl border border-border-subtle card-shadow overflow-hidden">
+<div class="px-5 py-4 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Daftar Aktivitas Terbaru</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Menampilkan <span class="font-semibold text-text-primary" id="row-count">6</span> transaksi tercatat</p>
+</div>
+<div class="flex items-center gap-2 font-caption text-caption text-text-secondary">
+<span class="material-symbols-outlined text-base">info</span>
+<span>Transaksi berstatus Menunggu dapat dibatalkan</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1024px]">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle font-label-md text-label-md text-text-secondary uppercase">
+<th class="py-3.5 px-4">Tanggal &amp; Waktu</th>
+<th class="py-3.5 px-4">Nasabah</th>
+<th class="py-3.5 px-4">Jenis Transaksi</th>
+<th class="py-3.5 px-4">Kategori / Rincian Sampah</th>
+<th class="py-3.5 px-4 text-right">Berat (kg)</th>
+<th class="py-3.5 px-4 text-right">Nilai (Rp)</th>
+<th class="py-3.5 px-4">Petugas</th>
+<th class="py-3.5 px-4">Status</th>
+<th class="py-3.5 px-4 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle font-body-md text-body-md" id="transaction-tbody">
+<!-- Row 1 -->
+<tr class="hover:bg-page-bg transition-colors duration-150 h-14" data-kategori="Plastik PET" data-nasabah="Siti Aminah" data-search="Siti Aminah Plastik PET Rizky Pratama Setoran" data-status="Disetujui">
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="font-medium text-text-primary">18 Feb 2025</div>
+<div class="font-caption text-caption text-text-secondary">09:30 WIB</div>
+</td>
+<td class="py-3 px-4 font-medium text-text-primary">Siti Aminah</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-status-approved-text font-medium">
+<span class="material-symbols-outlined text-base">south_west</span>
+                    Setoran
+                  </span>
+</td>
+<td class="py-3 px-4 text-text-primary">Plastik PET (Botol Bening)</td>
+<td class="py-3 px-4 text-right tabular-nums text-text-primary">12,5 kg</td>
+<td class="py-3 px-4 text-right tabular-nums font-semibold text-text-primary">Rp 56.250</td>
+<td class="py-3 px-4 text-text-secondary">Rizky Pratama</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-approved-bg text-status-approved-text">Disetujui</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors" onclick="openDetailModal('TRX-20250218-01', '18 Feb 2025, 09:30 WIB', 'Siti Aminah', 'Setoran', 'Plastik PET (Botol Bening)', '12,5 kg', 'Rp 56.250', 'Rizky Pratama', 'Disetujui')" type="button">Detail</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-page-bg transition-colors duration-150 h-14" data-kategori="Penarikan Saldo" data-nasabah="Budi Santoso" data-search="Budi Santoso Penarikan Saldo Agus Salim Penarikan" data-status="Menunggu">
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="font-medium text-text-primary">18 Feb 2025</div>
+<div class="font-caption text-caption text-text-secondary">08:45 WIB</div>
+</td>
+<td class="py-3 px-4 font-medium text-text-primary">Budi Santoso</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-status-processing-text font-medium">
+<span class="material-symbols-outlined text-base">north_east</span>
+                    Penarikan
+                  </span>
+</td>
+<td class="py-3 px-4 text-text-secondary">Penarikan Saldo (Transfer BRI)</td>
+<td class="py-3 px-4 text-right tabular-nums text-text-secondary">-</td>
+<td class="py-3 px-4 text-right tabular-nums font-semibold text-text-primary">Rp 250.000</td>
+<td class="py-3 px-4 text-text-secondary">Agus Salim</td>
+<td class="py-3 px-4 status-cell">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-pending-bg text-status-pending-text">Menunggu</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5 action-cell">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors" onclick="openDetailModal('TRX-20250218-02', '18 Feb 2025, 08:45 WIB', 'Budi Santoso', 'Penarikan', 'Penarikan Saldo (Transfer BRI)', '-', 'Rp 250.000', 'Agus Salim', 'Menunggu')" type="button">Detail</button>
+<button class="h-8 px-3 rounded-lg bg-danger text-on-error font-label-md text-label-md hover:opacity-90 transition-opacity" onclick="cancelTransaction(this)" type="button">Batalkan</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-page-bg transition-colors duration-150 h-14" data-kategori="Kardus &amp; Kertas" data-nasabah="Dewi Lestari" data-search="Dewi Lestari Kardus Kertas Rizky Pratama Setoran" data-status="Disetujui">
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="font-medium text-text-primary">17 Feb 2025</div>
+<div class="font-caption text-caption text-text-secondary">15:15 WIB</div>
+</td>
+<td class="py-3 px-4 font-medium text-text-primary">Dewi Lestari</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-status-approved-text font-medium">
+<span class="material-symbols-outlined text-base">south_west</span>
+                    Setoran
+                  </span>
+</td>
+<td class="py-3 px-4 text-text-primary">Kardus &amp; Kertas (Kardus Kering)</td>
+<td class="py-3 px-4 text-right tabular-nums text-text-primary">24,0 kg</td>
+<td class="py-3 px-4 text-right tabular-nums font-semibold text-text-primary">Rp 72.000</td>
+<td class="py-3 px-4 text-text-secondary">Rizky Pratama</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-approved-bg text-status-approved-text">Disetujui</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors" onclick="openDetailModal('TRX-20250217-08', '17 Feb 2025, 15:15 WIB', 'Dewi Lestari', 'Setoran', 'Kardus &amp; Kertas (Kardus Kering)', '24,0 kg', 'Rp 72.000', 'Rizky Pratama', 'Disetujui')" type="button">Detail</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-page-bg transition-colors duration-150 h-14" data-kategori="Logam &amp; Kaleng" data-nasabah="Ahmad Fauzi" data-search="Ahmad Fauzi Logam Kaleng Aluminium Agus Salim Setoran" data-status="Menunggu">
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="font-medium text-text-primary">17 Feb 2025</div>
+<div class="font-caption text-caption text-text-secondary">11:20 WIB</div>
+</td>
+<td class="py-3 px-4 font-medium text-text-primary">Ahmad Fauzi</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-status-approved-text font-medium">
+<span class="material-symbols-outlined text-base">south_west</span>
+                    Setoran
+                  </span>
+</td>
+<td class="py-3 px-4 text-text-primary">Logam &amp; Kaleng (Aluminium)</td>
+<td class="py-3 px-4 text-right tabular-nums text-text-primary">5,2 kg</td>
+<td class="py-3 px-4 text-right tabular-nums font-semibold text-text-primary">Rp 78.000</td>
+<td class="py-3 px-4 text-text-secondary">Agus Salim</td>
+<td class="py-3 px-4 status-cell">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-pending-bg text-status-pending-text">Menunggu</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5 action-cell">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors" onclick="openDetailModal('TRX-20250217-05', '17 Feb 2025, 11:20 WIB', 'Ahmad Fauzi', 'Setoran', 'Logam &amp; Kaleng (Aluminium)', '5,2 kg', 'Rp 78.000', 'Agus Salim', 'Menunggu')" type="button">Detail</button>
+<button class="h-8 px-3 rounded-lg bg-danger text-on-error font-label-md text-label-md hover:opacity-90 transition-opacity" onclick="cancelTransaction(this)" type="button">Batalkan</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-page-bg transition-colors duration-150 h-14" data-kategori="Minyak Jelantah" data-nasabah="Rina Wijaya" data-search="Rina Wijaya Minyak Jelantah Rizky Pratama Setoran" data-status="Ditolak">
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="font-medium text-text-primary">16 Feb 2025</div>
+<div class="font-caption text-caption text-text-secondary">14:05 WIB</div>
+</td>
+<td class="py-3 px-4 font-medium text-text-primary">Rina Wijaya</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-status-approved-text font-medium">
+<span class="material-symbols-outlined text-base">south_west</span>
+                    Setoran
+                  </span>
+</td>
+<td class="py-3 px-4 text-text-primary">Minyak Jelantah (Tercampur Air)</td>
+<td class="py-3 px-4 text-right tabular-nums text-text-primary">3,0 kg</td>
+<td class="py-3 px-4 text-right tabular-nums font-semibold text-text-secondary">Rp 0</td>
+<td class="py-3 px-4 text-text-secondary">Rizky Pratama</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-rejected-bg text-status-rejected-text">Ditolak</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors" onclick="openDetailModal('TRX-20250216-11', '16 Feb 2025, 14:05 WIB', 'Rina Wijaya', 'Setoran', 'Minyak Jelantah (Tercampur Air)', '3,0 kg', 'Rp 0', 'Rizky Pratama', 'Ditolak')" type="button">Detail</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-page-bg transition-colors duration-150 h-14" data-kategori="Penarikan Saldo" data-nasabah="Hendra Kusuma" data-search="Hendra Kusuma Penarikan Saldo Tunai Agus Salim" data-status="Dibatalkan">
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="font-medium text-text-primary">15 Feb 2025</div>
+<div class="font-caption text-caption text-text-secondary">10:10 WIB</div>
+</td>
+<td class="py-3 px-4 font-medium text-text-primary">Hendra Kusuma</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-status-processing-text font-medium">
+<span class="material-symbols-outlined text-base">north_east</span>
+                    Penarikan
+                  </span>
+</td>
+<td class="py-3 px-4 text-text-secondary">Penarikan Saldo (Tunai)</td>
+<td class="py-3 px-4 text-right tabular-nums text-text-secondary">-</td>
+<td class="py-3 px-4 text-right tabular-nums font-semibold text-text-secondary">Rp 150.000</td>
+<td class="py-3 px-4 text-text-secondary">Agus Salim</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-inactive-bg text-status-inactive-text">Dibatalkan</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors" onclick="openDetailModal('TRX-20250215-03', '15 Feb 2025, 10:10 WIB', 'Hendra Kusuma', 'Penarikan', 'Penarikan Saldo (Tunai)', '-', 'Rp 150.000', 'Agus Salim', 'Dibatalkan')" type="button">Detail</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-5 py-3.5 border-t border-border-subtle bg-page-bg flex flex-col sm:flex-row items-center justify-between gap-3">
+<p class="font-body-sm text-body-sm text-text-secondary">Halaman <span class="font-semibold text-text-primary">1</span> dari <span class="font-semibold text-text-primary">8</span></p>
+<div class="flex items-center gap-1.5">
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-secondary hover:bg-page-bg disabled:opacity-50" disabled="" type="button">Sebelumnya</button>
+<button class="h-8 w-8 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md" type="button">1</button>
+<button class="h-8 w-8 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg" type="button">2</button>
+<button class="h-8 w-8 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg" type="button">3</button>
+<button class="h-8 px-3 rounded-lg border border-border-subtle bg-card-surface font-label-md text-label-md text-text-primary hover:bg-page-bg" type="button">Berikutnya</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Detail Transaction Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-text-primary/40" id="detail-modal">
+<div class="bg-card-surface rounded-xl border border-border-subtle w-full max-w-md p-6 modal-shadow">
+<div class="flex items-center justify-between pb-4 border-b border-border-subtle">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Detail Transaksi</h3>
+<p class="font-caption text-caption text-text-secondary mt-0.5" id="modal-trx-id">TRX-000</p>
+</div>
+<button class="p-1.5 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary" onclick="closeDetailModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="py-4 space-y-3 font-body-md text-body-md">
+<div class="flex justify-between">
+<span class="text-text-secondary">Tanggal &amp; Waktu</span>
+<span class="font-medium text-text-primary" id="modal-date">-</span>
+</div>
+<div class="flex justify-between">
+<span class="text-text-secondary">Nasabah</span>
+<span class="font-medium text-text-primary" id="modal-nasabah">-</span>
+</div>
+<div class="flex justify-between">
+<span class="text-text-secondary">Jenis Transaksi</span>
+<span class="font-medium text-text-primary" id="modal-jenis">-</span>
+</div>
+<div class="flex justify-between">
+<span class="text-text-secondary">Kategori / Rincian</span>
+<span class="font-medium text-text-primary text-right" id="modal-kategori">-</span>
+</div>
+<div class="flex justify-between">
+<span class="text-text-secondary">Berat</span>
+<span class="font-medium text-text-primary tabular-nums" id="modal-berat">-</span>
+</div>
+<div class="flex justify-between">
+<span class="text-text-secondary">Nilai Transaksi</span>
+<span class="font-bold text-text-primary tabular-nums" id="modal-nilai">-</span>
+</div>
+<div class="flex justify-between">
+<span class="text-text-secondary">Petugas</span>
+<span class="font-medium text-text-primary" id="modal-petugas">-</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-text-secondary">Status</span>
+<span class="font-medium text-text-primary" id="modal-status">-</span>
+</div>
+</div>
+<div class="pt-4 border-t border-border-subtle flex justify-end">
+<button class="h-10 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:opacity-90 transition-opacity" onclick="closeDetailModal()" type="button">Tutup</button>
+</div>
+</div>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    const searchInput = document.getElementById('filter-search');
+    const nasabahSelect = document.getElementById('filter-nasabah');
+    const kategoriSelect = document.getElementById('filter-kategori');
+    const statusSelect = document.getElementById('filter-status');
+    const resetBtn = document.getElementById('btn-reset');
+    const rows = document.querySelectorAll('#transaction-tbody tr');
+    const rowCountEl = document.getElementById('row-count');
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      const nasabah = nasabahSelect.value;
+      const kategori = kategoriSelect.value;
+      const status = statusSelect.value;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const matchSearch = !query || row.dataset.search.toLowerCase().includes(query);
+        const matchNasabah = !nasabah || row.dataset.nasabah === nasabah;
+        const matchKategori = !kategori || row.dataset.kategori === kategori;
+        const matchStatus = !status || row.dataset.status === status;
+
+        if (matchSearch && matchNasabah && matchKategori && matchStatus) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      rowCountEl.textContent = visibleCount;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    nasabahSelect.addEventListener('change', applyFilters);
+    kategoriSelect.addEventListener('change', applyFilters);
+    statusSelect.addEventListener('change', applyFilters);
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      nasabahSelect.value = '';
+      kategoriSelect.value = '';
+      statusSelect.value = '';
+      applyFilters();
+    });
+
+    function cancelTransaction(btn) {
+      const row = btn.closest('tr');
+      row.dataset.status = 'Dibatalkan';
+      const statusCell = row.querySelector('.status-cell');
+      statusCell.innerHTML = '<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-md text-label-md bg-status-inactive-bg text-status-inactive-text">Dibatalkan</span>';
+      btn.remove();
+      applyFilters();
+    }
+
+    function openDetailModal(id, date, nasabah, jenis, kategori, berat, nilai, petugas, status) {
+      document.getElementById('modal-trx-id').textContent = id;
+      document.getElementById('modal-date').textContent = date;
+      document.getElementById('modal-nasabah').textContent = nasabah;
+      document.getElementById('modal-jenis').textContent = jenis;
+      document.getElementById('modal-kategori').textContent = kategori;
+      document.getElementById('modal-berat').textContent = berat;
+      document.getElementById('modal-nilai').textContent = nilai;
+      document.getElementById('modal-petugas').textContent = petugas;
+      document.getElementById('modal-status').textContent = status;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body></html>

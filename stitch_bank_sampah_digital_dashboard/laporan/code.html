@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laporan - Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-shadow { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary font-body-md text-body-md antialiased">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-text-primary/40 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-56 bg-primary-container dark:bg-primary flex flex-col justify-between p-4 z-50 -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-surface-tint flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+</div>
+<div class="leading-tight">
+<div class="font-title-lg text-title-lg text-on-primary dark:text-on-primary leading-none">Bank Sampah</div>
+<div class="font-caption text-caption text-on-primary-container mt-0.5">Digital</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+<span>Setoran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Penarikan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Nasabah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+<span>Harga Sampah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg bg-primary text-on-primary dark:text-on-primary font-bold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Sidebar Info -->
+<div class="px-3 py-3 rounded-lg bg-primary/60 text-on-primary-container">
+<div class="font-label-md text-label-md text-on-primary">Unit Induk Melati</div>
+<div class="font-caption text-caption mt-0.5">Periode Aktif: Feb 2025</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="lg:pl-56 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-card-surface dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant flex items-center justify-between px-6 z-30">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 -ml-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-title-lg text-title-lg text-text-primary dark:text-inverse-on-surface font-bold tracking-tight">Bank Sampah Digital</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar on Right -->
+<div class="hidden sm:flex items-center relative w-64">
+<span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-page-bg border border-border-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" placeholder="Cari transaksi atau nasabah..." type="text"/>
+</div>
+<!-- Trailing Icon Action: notifications -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<!-- Profile Avatar -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-subtle">
+<img class="w-8 h-8 rounded-full object-cover border border-border-subtle" data-alt="A clean, friendly portrait of an Indonesian community waste bank administrator wearing a neat smart-casual collared shirt in a bright, modern office with soft natural daylight. The style is crisp, corporate-minimalist with neutral light gray background tones and subtle deep green accents matching the Bank Sampah Digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxz4IENeC6AJ3X_QnMPXgc_ExOYIq9S6ffUJcmOU1ueZV7cmoMq01KdCKf0CcsnZY5ftAKdeXomZ3HgeLCOwSIQRHE7UPzjhI145T8WYLTtAFrSUZeSD42Y62L49oxBX_87XMuuL6C3EiLUEfjpfEyAqarI71ofd-iATOBpfGSllpD53c266I5A0r4FyksuzAcxBWOKRR8U4GUjHdfvqyhZw0O1YeAzQXA4BrVbZc"/>
+<div class="hidden md:block leading-tight">
+<div class="font-label-md text-label-md text-text-primary">Admin Pusat</div>
+<div class="font-caption text-caption text-text-secondary">Petugas</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Page Header & Controls -->
+<section class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Laporan Keuangan &amp; Sampah</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Pantau ringkasan setoran, berat sampah terkumpul, penarikan saldo, dan ekspor laporan berkala.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Date Range Picker -->
+<div class="flex items-center gap-2 h-10 px-3 rounded-lg bg-card-surface border border-border-subtle text-text-primary">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">calendar_today</span>
+<select class="bg-transparent border-none p-0 pr-6 font-body-sm text-body-sm text-text-primary focus:ring-0 cursor-pointer" id="date-range-select">
+<option value="feb-2025">01 Feb 2025 – 28 Feb 2025</option>
+<option value="jan-2025">01 Jan 2025 – 31 Jan 2025</option>
+<option value="q1-2025">Kuartal 1 (Jan – Mar 2025)</option>
+</select>
+</div>
+<!-- Secondary Button: Cetak / Unduh PDF -->
+<button class="h-10 px-3.5 rounded-lg bg-card-surface border border-border-subtle text-text-primary font-label-lg text-label-lg flex items-center gap-2 hover:bg-page-bg transition-colors duration-200" onclick="showToast('Menyiapkan dokumen PDF untuk dicetak...')">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Cetak / Unduh PDF</span>
+</button>
+<!-- Primary Button: Unduh CSV/Excel -->
+<button class="h-10 px-3.5 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center gap-2 hover:bg-on-secondary-container transition-colors duration-200" onclick="showToast('Mengunduh laporan format CSV/Excel...')">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh CSV/Excel</span>
+</button>
+</div>
+</section>
+<!-- 4 Summary Metric Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Card 1: Nilai Setoran -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Nilai Setoran</span>
+<span class="w-8 h-8 rounded-lg bg-status-approved-bg text-status-approved-text flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md text-text-primary tabular-nums">Rp 12.450.000</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">+14,2%</span>
+<span class="font-caption text-caption text-text-secondary">vs bulan lalu</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Berat Sampah Terkumpul -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Berat Sampah Terkumpul</span>
+<span class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md text-text-primary tabular-nums">1.840,5 kg</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">+8,5%</span>
+<span class="font-caption text-caption text-text-secondary">vs bulan lalu</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Total Penarikan -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Total Penarikan</span>
+<span class="w-8 h-8 rounded-lg bg-status-pending-bg text-status-pending-text flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md text-text-primary tabular-nums">Rp 4.200.000</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-inactive-bg text-status-inactive-text font-label-md text-label-md">-3,1%</span>
+<span class="font-caption text-caption text-text-secondary">vs bulan lalu</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Jumlah Transaksi -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary">Jumlah Transaksi</span>
+<span class="w-8 h-8 rounded-lg bg-status-processing-bg text-status-processing-text flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md text-text-primary tabular-nums">186</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">+22</span>
+<span class="font-caption text-caption text-text-secondary">transaksi baru</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2 Side-by-Side Chart Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Chart: Rincian Kategori Sampah -->
+<div class="lg:col-span-5 bg-card-surface rounded-xl border border-border-subtle card-shadow p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Rincian Kategori Sampah</h2>
+<p class="font-caption text-caption text-text-secondary mt-0.5">Distribusi berat berdasarkan jenis material</p>
+</div>
+<span class="font-label-md text-label-md text-secondary bg-secondary-container/40 px-2.5 py-1 rounded-full">1.840,5 kg</span>
+</div>
+<!-- Donut Visual + Center Metric -->
+<div class="flex items-center justify-center my-2">
+<div class="relative w-44 h-44 rounded-full flex items-center justify-center" style="background: conic-gradient(#1b4332 0% 42%, #006a63 42% 70%, #d19e14 70% 88%, #86af99 88% 100%);">
+<div class="w-28 h-28 rounded-full bg-card-surface flex flex-col items-center justify-center text-center shadow-inner">
+<span class="font-caption text-caption text-text-secondary">Dominan</span>
+<span class="font-title-lg text-title-lg text-text-primary font-bold">Plastik</span>
+<span class="font-label-md text-label-md text-secondary">42%</span>
+</div>
+</div>
+</div>
+<!-- Horizontal Bar Breakdown -->
+<div class="space-y-3.5 mt-5">
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-text-primary font-medium">Plastik (PET &amp; HDPE)</span>
+</div>
+<span class="text-text-secondary tabular-nums">773,0 kg (42%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-page-bg overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 42%;"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-text-primary font-medium">Kardus &amp; Kertas</span>
+</div>
+<span class="text-text-secondary tabular-nums">515,3 kg (28%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-page-bg overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 28%;"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="text-text-primary font-medium">Logam &amp; Kaleng</span>
+</div>
+<span class="text-text-secondary tabular-nums">331,3 kg (18%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-page-bg overflow-hidden">
+<div class="h-full bg-on-tertiary-container rounded-full" style="width: 18%;"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-primary-container"></span>
+<span class="text-text-primary font-medium">Kaca &amp; Lainnya</span>
+</div>
+<span class="text-text-secondary tabular-nums">220,9 kg (12%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-page-bg overflow-hidden">
+<div class="h-full bg-on-primary-container rounded-full" style="width: 12%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Chart: Tren Waktu Setoran & Penarikan -->
+<div class="lg:col-span-7 bg-card-surface rounded-xl border border-border-subtle card-shadow p-6 flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Tren Setoran &amp; Penarikan</h2>
+<p class="font-caption text-caption text-text-secondary mt-0.5">Perbandingan arus kas mingguan (dalam jutaan Rupiah)</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-text-primary">
+<span class="w-3 h-3 rounded-sm bg-primary-container"></span>
+<span>Setoran</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-text-primary">
+<span class="w-3 h-3 rounded-sm bg-secondary"></span>
+<span>Penarikan</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart Area -->
+<div class="flex-1 flex flex-col justify-end min-h-[250px]">
+<div class="grid grid-cols-4 gap-4 sm:gap-8 items-end h-56 border-b border-border-subtle pb-2 px-2">
+<!-- Minggu 1 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-2 w-full justify-center h-full">
+<div class="w-6 sm:w-8 bg-primary-container rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 62%;" title="Setoran: Rp 2.650.000"></div>
+<div class="w-6 sm:w-8 bg-secondary rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 24%;" title="Penarikan: Rp 850.000"></div>
+</div>
+</div>
+<!-- Minggu 2 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-2 w-full justify-center h-full">
+<div class="w-6 sm:w-8 bg-primary-container rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 78%;" title="Setoran: Rp 3.200.000"></div>
+<div class="w-6 sm:w-8 bg-secondary rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 32%;" title="Penarikan: Rp 1.150.000"></div>
+</div>
+</div>
+<!-- Minggu 3 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-2 w-full justify-center h-full">
+<div class="w-6 sm:w-8 bg-primary-container rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 70%;" title="Setoran: Rp 2.950.000"></div>
+<div class="w-6 sm:w-8 bg-secondary rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 28%;" title="Penarikan: Rp 950.000"></div>
+</div>
+</div>
+<!-- Minggu 4 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-2 w-full justify-center h-full">
+<div class="w-6 sm:w-8 bg-primary-container rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 92%;" title="Setoran: Rp 3.650.000"></div>
+<div class="w-6 sm:w-8 bg-secondary rounded-t-lg transition-all duration-300 hover:opacity-90" style="height: 36%;" title="Penarikan: Rp 1.250.000"></div>
+</div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="grid grid-cols-4 gap-4 sm:gap-8 text-center pt-3 px-2">
+<div>
+<div class="font-label-md text-label-md text-text-primary">Minggu 1</div>
+<div class="font-caption text-caption text-text-secondary tabular-nums">Rp 2,65 jt</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-text-primary">Minggu 2</div>
+<div class="font-caption text-caption text-text-secondary tabular-nums">Rp 3,20 jt</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-text-primary">Minggu 3</div>
+<div class="font-caption text-caption text-text-secondary tabular-nums">Rp 2,95 jt</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-text-primary">Minggu 4</div>
+<div class="font-caption text-caption text-text-secondary tabular-nums">Rp 3,65 jt</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Filtered Transactions Table -->
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow overflow-hidden">
+<div class="p-5 border-b border-border-subtle flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Tabel Transaksi Terfilter</h2>
+<p class="font-caption text-caption text-text-secondary mt-0.5">Menampilkan daftar setoran dan penarikan sesuai rentang tanggal aktif</p>
+</div>
+<!-- Status Filter Pills -->
+<div class="flex flex-wrap items-center gap-2" id="status-filters">
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-200" onclick="filterTable('Semua', this)">Semua</button>
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-page-bg text-text-secondary hover:text-text-primary border border-border-subtle transition-colors duration-200" onclick="filterTable('Disetujui', this)">Disetujui</button>
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-page-bg text-text-secondary hover:text-text-primary border border-border-subtle transition-colors duration-200" onclick="filterTable('Menunggu', this)">Menunggu</button>
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-page-bg text-text-secondary hover:text-text-primary border border-border-subtle transition-colors duration-200" onclick="filterTable('Ditolak', this)">Ditolak</button>
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-page-bg text-text-secondary hover:text-text-primary border border-border-subtle transition-colors duration-200" onclick="filterTable('Dibatalkan', this)">Dibatalkan</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle">
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">ID &amp; Tanggal</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Nasabah</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Jenis</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Detail / Berat</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Nominal</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Status</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle" id="transaction-tbody">
+<tr class="hover:bg-page-bg/60 transition-colors duration-150" data-status="Disetujui">
+<td class="py-3.5 px-5">
+<div class="font-label-md text-label-md text-text-primary tabular-nums">#TRX-250218</div>
+<div class="font-caption text-caption text-text-secondary">24 Feb 2025, 09:30</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary font-medium">Siti Aminah</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-secondary">Setoran Sampah</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-primary tabular-nums">Plastik PET (18,5 kg)</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 111.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">Disetujui</span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md" onclick="showToast('Membuka detail #TRX-250218')">Detail</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150" data-status="Menunggu">
+<td class="py-3.5 px-5">
+<div class="font-label-md text-label-md text-text-primary tabular-nums">#TRX-250217</div>
+<div class="font-caption text-caption text-text-secondary">23 Feb 2025, 14:15</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary font-medium">Budi Santoso</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-secondary">Penarikan Saldo</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-primary">Transfer Bank BRI</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 350.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-pending-bg text-status-pending-text font-label-md text-label-md">Menunggu</span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md" onclick="showToast('Membuka detail #TRX-250217')">Detail</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150" data-status="Disetujui">
+<td class="py-3.5 px-5">
+<div class="font-label-md text-label-md text-text-primary tabular-nums">#TRX-250216</div>
+<div class="font-caption text-caption text-text-secondary">22 Feb 2025, 11:05</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary font-medium">Dewi Lestari</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-secondary">Setoran Sampah</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-primary tabular-nums">Kardus &amp; Kertas (32,0 kg)</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 128.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">Disetujui</span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md" onclick="showToast('Membuka detail #TRX-250216')">Detail</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150" data-status="Ditolak">
+<td class="py-3.5 px-5">
+<div class="font-label-md text-label-md text-text-primary tabular-nums">#TRX-250215</div>
+<div class="font-caption text-caption text-text-secondary">21 Feb 2025, 16:40</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary font-medium">Agus Pratama</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-secondary">Penarikan Saldo</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-primary">Saldo tidak mencukupi</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 500.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-rejected-bg text-status-rejected-text font-label-md text-label-md">Ditolak</span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md" onclick="showToast('Membuka detail #TRX-250215')">Detail</button>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150" data-status="Dibatalkan">
+<td class="py-3.5 px-5">
+<div class="font-label-md text-label-md text-text-primary tabular-nums">#TRX-250214</div>
+<div class="font-caption text-caption text-text-secondary">20 Feb 2025, 10:20</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary font-medium">Rina Wijaya</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-secondary">Setoran Sampah</td>
+<td class="py-3.5 px-5 font-body-sm text-body-sm text-text-primary tabular-nums">Logam &amp; Kaleng (9,5 kg)</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 142.500</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-inactive-bg text-status-inactive-text font-label-md text-label-md">Dibatalkan</span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md text-label-md" onclick="showToast('Membuka detail #TRX-250214')">Detail</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-primary-container text-on-primary shadow-lg font-body-sm text-body-sm" id="toast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span id="toast-message">Aksi berhasil diproses.</span>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function filterTable(status, btn) {
+      const buttons = document.querySelectorAll('#status-filters button');
+      buttons.forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary');
+        b.classList.add('bg-page-bg', 'text-text-secondary', 'border', 'border-border-subtle');
+      });
+      btn.classList.remove('bg-page-bg', 'text-text-secondary', 'border', 'border-border-subtle');
+      btn.classList.add('bg-primary-container', 'text-on-primary');
+
+      const rows = document.querySelectorAll('#transaction-tbody tr');
+      rows.forEach(row => {
+        if (status === 'Semua' || row.dataset.status === status) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+</body></html>

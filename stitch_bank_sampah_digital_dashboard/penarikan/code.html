@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Penarikan Tabungan - Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-shadow { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary font-body-md text-body-md antialiased">
+<!-- SideNavBar (Desktop Fixed 220px / w-56) -->
+<aside class="fixed left-0 top-0 h-full w-56 bg-primary-container dark:bg-primary flex flex-col justify-between p-4 z-30 hidden lg:flex" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-surface-tint flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-primary dark:text-on-primary leading-tight">Bank Sampah</div>
+<div class="font-caption text-caption text-on-primary-container">Digital</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="recycling">recycling</span>
+<span>Setoran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg bg-surface-tint/40 text-on-primary dark:text-on-primary font-bold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Penarikan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span>Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Nasabah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="sell">sell</span>
+<span>Harga Sampah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Petugas Footer Info -->
+<div class="px-3 py-3 rounded-lg bg-primary/60 text-on-primary-container">
+<div class="font-caption text-caption">Masuk sebagai</div>
+<div class="font-label-lg text-label-lg text-on-primary">Petugas Loket</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="lg:pl-56 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-card-surface dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant flex items-center justify-between px-6 z-20">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-page-bg transition-colors duration-200" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-title-lg text-title-lg text-text-primary dark:text-inverse-on-surface lg:hidden">Bank Sampah Digital</span>
+<span class="hidden lg:inline font-label-lg text-label-lg text-text-secondary">Unit Pengelola Sampah Terpadu</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search bar on right -->
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="h-9 w-64 pl-9 pr-3 rounded-lg bg-page-bg border border-border-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-colors duration-200" placeholder="Cari no. anggota atau transaksi..." type="text"/>
+</div>
+<!-- Trailing notification action -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<!-- Profile Avatar -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-subtle">
+<img class="w-8 h-8 rounded-full object-cover border border-border-subtle" data-alt="Minimalist corporate portrait of an Indonesian community bank officer in a neat dark green polo shirt, set against a clean bright white studio background. Soft natural lighting, approachable and trustworthy expression, modern minimalist light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5Kk79sFAB0grLVU7ZW7PYzAFPAMiewJ6bDGAS72ej4Ix7EadIy33qYqZNRHJ9AmK-g5smXfU2JhZPeuWty_aLn34NtQq1lWbg0g6_2j2f3lHUZCGOp6ptfeEbQBrjbUCAW3l7ZxYpuOJS_ZETWDpkIn7VijTqHswem77eyPw71f1rW6tRmC7Qxl-v3M68Xuxl-cBG2AJs3M4R1SqC1gomf0-IW6nEMq40uVilyOA"/>
+<div class="hidden md:block">
+<div class="font-label-md text-label-md text-text-primary">Budi Santoso</div>
+<div class="font-caption text-caption text-text-secondary">Petugas</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
+<!-- Page Title & Breadcrumb -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-md text-headline-lg-mobile md:text-headline-md text-text-primary">Penarikan Tabungan</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Verifikasi saldo dan proses pengajuan penarikan tabungan nasabah Bank Sampah Digital.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-status-approved-text"></span>
+            Loket Aktif
+          </span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column (7 cols): Nasabah & Saldo + Formulir Penarikan -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Card 1: Nasabah & Saldo Tersedia -->
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 md:p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_circle</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Nasabah &amp; Saldo Tersedia</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">Aktif</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-border-subtle">
+<div>
+<div class="font-label-md text-label-md text-text-secondary">Nama Nasabah</div>
+<div class="font-title-lg text-title-lg text-text-primary mt-1">Ahmad Fauzi</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-text-secondary">No. Anggota</div>
+<div class="font-title-lg text-title-lg text-text-primary tabular-nums mt-1">BSD-0089</div>
+</div>
+<div class="sm:text-right">
+<div class="font-label-md text-label-md text-text-secondary">Saldo Tersedia</div>
+<div class="font-headline-md text-headline-md text-primary-container tabular-nums mt-0.5">Rp 450.000</div>
+</div>
+</div>
+</section>
+<!-- Card 2: Formulir Penarikan -->
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 md:p-6">
+<div class="flex items-center gap-2 mb-5">
+<span class="material-symbols-outlined text-secondary text-[20px]">edit_document</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Formulir Penarikan</h2>
+</div>
+<form class="space-y-5" id="withdrawal-form" onsubmit="return false;">
+<!-- Jumlah Penarikan -->
+<div>
+<label class="block font-label-lg text-label-lg text-text-primary mb-2" for="amount-input">Jumlah Penarikan (Rp)</label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-label-lg text-label-lg text-text-secondary">Rp</span>
+<input class="w-full h-11 pl-11 pr-4 rounded-lg bg-card-surface border border-border-subtle font-title-lg text-title-lg text-text-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-colors duration-200" id="amount-input" min="10000" placeholder="Masukkan nominal penarikan" step="5000" type="number" value="150000"/>
+</div>
+<!-- Quick Amount Chips -->
+<div class="flex flex-wrap gap-2 mt-3">
+<button class="quick-amount px-3 py-1.5 rounded-lg border border-border-subtle bg-page-bg hover:bg-secondary-container/40 hover:border-secondary font-label-md text-label-md text-text-primary transition-colors duration-200" data-amount="50000" type="button">Rp 50.000</button>
+<button class="quick-amount px-3 py-1.5 rounded-lg border border-border-subtle bg-page-bg hover:bg-secondary-container/40 hover:border-secondary font-label-md text-label-md text-text-primary transition-colors duration-200" data-amount="100000" type="button">Rp 100.000</button>
+<button class="quick-amount px-3 py-1.5 rounded-lg border border-border-subtle bg-page-bg hover:bg-secondary-container/40 hover:border-secondary font-label-md text-label-md text-text-primary transition-colors duration-200" data-amount="200000" type="button">Rp 200.000</button>
+<button class="quick-amount px-3 py-1.5 rounded-lg border border-border-subtle bg-page-bg hover:bg-secondary-container/40 hover:border-secondary font-label-md text-label-md text-text-primary transition-colors duration-200" data-amount="450000" type="button">Semua Saldo</button>
+</div>
+<!-- Validation Message -->
+<div class="mt-2.5 flex items-center gap-1.5 font-body-sm text-body-sm text-text-secondary" id="validation-msg">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+<span>Jumlah penarikan tidak boleh melebihi saldo tersedia (Rp 450.000).</span>
+</div>
+</div>
+<!-- Metode Penarikan -->
+<div>
+<label class="block font-label-lg text-label-lg text-text-primary mb-2" for="method-select">Metode Penarikan</label>
+<select class="w-full h-10 px-3.5 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-colors duration-200" id="method-select">
+<option value="Tunai di Loket">Tunai di Loket</option>
+<option value="Transfer Bank (BRI / BCA / Mandiri)">Transfer Bank (BRI / BCA / Mandiri)</option>
+<option value="Dompet Digital (GoPay / OVO / DANA)">Dompet Digital (GoPay / OVO / DANA)</option>
+</select>
+</div>
+<!-- Catatan Petugas -->
+<div>
+<label class="block font-label-lg text-label-lg text-text-primary mb-2" for="notes-input">Catatan Petugas (Opsional)</label>
+<textarea class="w-full p-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-colors duration-200" id="notes-input" placeholder="Contoh: Verifikasi KTP nasabah sesuai, pencairan tunai loket 1." rows="2"></textarea>
+</div>
+</form>
+</section>
+</div>
+<!-- Right Column (5 cols): Ringkasan Konfirmasi Penarikan -->
+<div class="lg:col-span-5">
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 md:p-6 sticky top-24">
+<div class="flex items-center gap-2 mb-5">
+<span class="material-symbols-outlined text-secondary text-[20px]">fact_check</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Ringkasan Konfirmasi Penarikan</h2>
+</div>
+<div class="bg-page-bg rounded-xl p-4 space-y-3 border border-border-subtle mb-5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-text-secondary">Nasabah</span>
+<span class="font-label-lg text-label-lg text-text-primary">Ahmad Fauzi (BSD-0089)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-text-secondary">Metode</span>
+<span class="font-label-lg text-label-lg text-text-primary" id="summary-method">Tunai di Loket</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-text-secondary">Jumlah Penarikan</span>
+<span class="font-title-lg text-title-lg text-text-primary tabular-nums" id="summary-amount">Rp 150.000</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-text-secondary">Biaya Admin</span>
+<span class="font-body-md text-body-md text-text-primary tabular-nums">Rp 0</span>
+</div>
+<div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-text-primary">Sisa Saldo Setelah Penarikan</span>
+<span class="font-headline-sm text-headline-sm text-secondary tabular-nums" id="summary-remaining">Rp 300.000</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-3">
+<button class="w-full h-10 px-3.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors duration-200" id="submit-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Ajukan Penarikan</span>
+</button>
+<div class="grid grid-cols-2 gap-3">
+<button class="h-10 px-3.5 rounded-lg bg-card-surface border border-border-subtle hover:bg-page-bg text-text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Kembali</span>
+</button>
+<button class="h-10 px-3.5 rounded-lg bg-danger hover:bg-status-rejected-text text-on-error font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-colors duration-200" id="cancel-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Batalkan Penarikan</span>
+</button>
+</div>
+</div>
+<!-- Feedback Toast -->
+<div class="hidden mt-4 p-3 rounded-lg bg-status-approved-bg text-status-approved-text font-body-sm text-body-sm flex items-center gap-2" id="action-feedback">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+<span id="action-feedback-text">Pengajuan penarikan berhasil dicatat.</span>
+</div>
+</section>
+</div>
+</div>
+<!-- Mini Table: Riwayat Penarikan Terbaru -->
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow overflow-hidden">
+<div class="p-5 md:p-6 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Riwayat Penarikan Terbaru</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Daftar pengajuan penarikan tabungan nasabah terkini.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-9 px-3 rounded-lg bg-card-surface border border-border-subtle hover:bg-page-bg font-label-md text-label-md text-text-primary flex items-center gap-1.5 transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Ekspor CSV</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle">
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Tanggal &amp; ID</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Nasabah</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Metode</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Jumlah</th>
+<th class="py-3 px-5 font-label-md text-label-md text-text-secondary uppercase">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-page-bg/60 transition-colors duration-150">
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary tabular-nums">WD-20250214</div>
+<div class="font-caption text-caption text-text-secondary">14 Feb 2025, 09:30</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary">Ahmad Fauzi</div>
+<div class="font-caption text-caption text-text-secondary">BSD-0089</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary">Tunai di Loket</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 150.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-pending-bg text-status-pending-text font-label-md text-label-md">Menunggu</span>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150">
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary tabular-nums">WD-20250212</div>
+<div class="font-caption text-caption text-text-secondary">12 Feb 2025, 14:15</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary">Siti Aminah</div>
+<div class="font-caption text-caption text-text-secondary">BSD-0042</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary">Transfer Bank</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 250.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-approved-bg text-status-approved-text font-label-md text-label-md">Disetujui</span>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150">
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary tabular-nums">WD-20250210</div>
+<div class="font-caption text-caption text-text-secondary">10 Feb 2025, 11:05</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary">Rudi Hartono</div>
+<div class="font-caption text-caption text-text-secondary">BSD-0114</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary">Dompet Digital</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 500.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-rejected-bg text-status-rejected-text font-label-md text-label-md">Ditolak</span>
+</td>
+</tr>
+<tr class="hover:bg-page-bg/60 transition-colors duration-150">
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary tabular-nums">WD-20250208</div>
+<div class="font-caption text-caption text-text-secondary">08 Feb 2025, 16:40</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="font-label-lg text-label-lg text-text-primary">Dewi Lestari</div>
+<div class="font-caption text-caption text-text-secondary">BSD-0067</div>
+</td>
+<td class="py-3.5 px-5 font-body-md text-body-md text-text-primary">Tunai di Loket</td>
+<td class="py-3.5 px-5 font-label-lg text-label-lg text-text-primary tabular-nums">Rp 100.000</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-inactive-bg text-status-inactive-text font-label-md text-label-md">Dibatalkan</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const maxBalance = 450000;
+    const amountInput = document.getElementById('amount-input');
+    const methodSelect = document.getElementById('method-select');
+    const summaryAmount = document.getElementById('summary-amount');
+    const summaryRemaining = document.getElementById('summary-remaining');
+    const summaryMethod = document.getElementById('summary-method');
+    const validationMsg = document.getElementById('validation-msg');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const actionFeedback = document.getElementById('action-feedback');
+    const actionFeedbackText = document.getElementById('action-feedback-text');
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function updateSummary() {
+      const val = parseInt(amountInput.value, 10) || 0;
+      summaryAmount.textContent = formatRupiah(val);
+
+      if (val > maxBalance) {
+        validationMsg.className = 'mt-2.5 flex items-center gap-1.5 font-body-sm text-body-sm text-danger font-medium';
+        validationMsg.innerHTML = '<span class="material-symbols-outlined text-[16px]">error</span><span>Jumlah penarikan tidak boleh melebihi saldo tersedia (Rp 450.000).</span>';
+        summaryRemaining.textContent = 'Saldo tidak mencukupi';
+        summaryRemaining.className = 'font-label-lg text-label-lg text-danger';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else if (val <= 0) {
+        validationMsg.className = 'mt-2.5 flex items-center gap-1.5 font-body-sm text-body-sm text-text-secondary';
+        validationMsg.innerHTML = '<span class="material-symbols-outlined text-[16px] text-secondary">info</span><span>Jumlah penarikan tidak boleh melebihi saldo tersedia (Rp 450.000).</span>';
+        summaryRemaining.textContent = formatRupiah(maxBalance);
+        summaryRemaining.className = 'font-headline-sm text-headline-sm text-secondary tabular-nums';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        validationMsg.className = 'mt-2.5 flex items-center gap-1.5 font-body-sm text-body-sm text-text-secondary';
+        validationMsg.innerHTML = '<span class="material-symbols-outlined text-[16px] text-secondary">info</span><span>Jumlah penarikan tidak boleh melebihi saldo tersedia (Rp 450.000).</span>';
+        summaryRemaining.textContent = formatRupiah(maxBalance - val);
+        summaryRemaining.className = 'font-headline-sm text-headline-sm text-secondary tabular-nums';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    amountInput.addEventListener('input', updateSummary);
+    methodSelect.addEventListener('change', () => {
+      summaryMethod.textContent = methodSelect.value;
+    });
+
+    document.querySelectorAll('.quick-amount').forEach(btn => {
+      btn.addEventListener('click', () => {
+        amountInput.value = btn.getAttribute('data-amount');
+        updateSummary();
+      });
+    });
+
+    submitBtn.addEventListener('click', () => {
+      actionFeedback.className = 'mt-4 p-3 rounded-lg bg-status-approved-bg text-status-approved-text font-body-sm text-body-sm flex items-center gap-2';
+      actionFeedbackText.textContent = 'Pengajuan penarikan sebesar ' + formatRupiah(amountInput.value) + ' berhasil dikirim.';
+      actionFeedback.classList.remove('hidden');
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      actionFeedback.className = 'mt-4 p-3 rounded-lg bg-status-rejected-bg text-status-rejected-text font-body-sm text-body-sm flex items-center gap-2';
+      actionFeedbackText.textContent = 'Pengajuan penarikan telah dibatalkan secara resmi.';
+      actionFeedback.classList.remove('hidden');
+    });
+
+    updateSummary();
+  </script>
+</body></html>

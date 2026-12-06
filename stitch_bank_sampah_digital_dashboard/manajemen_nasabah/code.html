@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Nasabah - Bank Sampah Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-container-high": "#e2e8f8",
+            "surface": "#f9f9ff",
+            "background": "#f9f9ff",
+            "on-background": "#151c27",
+            "outline": "#717973",
+            "inverse-surface": "#2a313d",
+            "danger": "#DC2626",
+            "status-pending-text": "#854D0E",
+            "status-processing-text": "#1D4ED8",
+            "status-rejected-text": "#991B1B",
+            "error": "#ba1a1a",
+            "surface-variant": "#dce2f3",
+            "tertiary-container": "#4e3800",
+            "inverse-primary": "#a5d0b9",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#9cf2e8",
+            "border-subtle": "#E5E7EB",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#002114",
+            "tertiary-fixed-dim": "#f6be39",
+            "text-primary": "#111827",
+            "status-inactive-text": "#475569",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#99efe5",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#d19e14",
+            "on-surface": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#3f6653",
+            "status-approved-text": "#166534",
+            "primary-fixed": "#c1ecd4",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#a5d0b9",
+            "on-secondary-container": "#006f67",
+            "on-surface-variant": "#414844",
+            "text-secondary": "#6B7280",
+            "surface-container-highest": "#dce2f3",
+            "on-primary-fixed-variant": "#274e3d",
+            "primary-container": "#1b4332",
+            "tertiary": "#332300",
+            "on-primary-container": "#86af99",
+            "card-surface": "#FFFFFF",
+            "status-rejected-bg": "#FEE2E2",
+            "primary": "#012d1d",
+            "secondary": "#006a63",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "status-processing-bg": "#DBEAFE",
+            "status-inactive-bg": "#F1F5F9",
+            "tertiary-fixed": "#ffdfa0",
+            "outline-variant": "#c1c8c2",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-container-low": "#f0f3ff",
+            "status-approved-bg": "#DCFCE7",
+            "page-bg": "#F9FAFB",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#00504a",
+            "status-pending-bg": "#FEF9C3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "caption": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-shadow { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+  </style>
+</head>
+<body class="bg-page-bg text-text-primary font-body-md text-body-md antialiased">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-text-primary/40 z-30 hidden lg:hidden" id="mobile-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-56 bg-primary-container dark:bg-primary flex flex-col justify-between p-4 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+</div>
+<div class="leading-tight">
+<div class="font-title-lg text-title-lg text-on-primary dark:text-on-primary">Bank Sampah</div>
+<div class="font-caption text-caption text-on-primary-container">Digital</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+<span>Setoran</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Penarikan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transaksi</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg bg-primary text-on-primary dark:text-on-primary font-bold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Nasabah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+<span>Harga Sampah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-tint hover:text-on-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-4 border-t border-surface-tint/40">
+<div class="px-3 py-2 rounded-lg bg-primary/60 text-on-primary-container font-caption text-caption">
+<div class="text-on-primary font-label-md text-label-md">Unit Induk Melati</div>
+<div>Admin Operasional</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="lg:pl-56 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-card-surface dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant flex items-center justify-between px-4 sm:px-6 z-20">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-page-bg transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden sm:block">
+<span class="font-title-lg text-title-lg text-text-primary dark:text-inverse-on-surface font-bold tracking-tight">Bank Sampah Digital</span>
+</div>
+</div>
+<!-- Right Controls -->
+<div class="flex items-center gap-3">
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-page-bg border border-border-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" placeholder="Cari data cepat..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="relative w-9 h-9 rounded-lg flex items-center justify-center text-text-secondary hover:bg-page-bg hover:text-text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-border-subtle">
+<img class="w-8 h-8 rounded-full object-cover border border-border-subtle" data-alt="A clean, friendly portrait of an Indonesian female bank sampah administrator in her early 30s wearing a neat dark green polo shirt, soft natural daylight, warm neutral background, modern corporate minimalist photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPKzZER4zg2dj4PRf1Twua1XdbFZnE7ymIdb0IfFIV8F2t5igJC77to-ECrMDDydDO9rOMVDmq1JGoDt7127OZqz2d5ZisDhJWvHBQ8nN4mzfhiIawxGT1f0n5pqWTWtUV3gyu7a1gzsakyb34mp-DPKouNFBPonVo9RB4nWWp18pjgpt904aXwAdhjY9_2PXOtse17Ox0uoEd0eIGAM6RskRMATB4h97nVdv2-78"/>
+<div class="hidden sm:block leading-tight">
+<div class="font-label-md text-label-md text-text-primary">Siti Rahmawati</div>
+<div class="font-caption text-caption text-text-secondary">Admin</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-4 sm:p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- Page Title -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Manajemen Nasabah</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-0.5">Kelola data anggota, pantau saldo tabungan sampah, dan status keaktifan nasabah.</p>
+</div>
+</div>
+<!-- Summary Metric Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Total Nasabah -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Total Nasabah</p>
+<p class="font-headline-md text-headline-md text-text-primary tabular-nums mt-1">248</p>
+<p class="font-caption text-caption text-text-secondary mt-1">Anggota terdaftar</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[24px]">group</span>
+</div>
+</div>
+<!-- Card 2: Nasabah Aktif -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Nasabah Aktif</p>
+<p class="font-headline-md text-headline-md text-text-primary tabular-nums mt-1">231</p>
+<p class="font-caption text-caption text-status-approved-text mt-1">93,1% tingkat keaktifan</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-status-approved-bg flex items-center justify-center text-status-approved-text">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+</div>
+<!-- Card 3: Total Saldo Nasabah -->
+<div class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Total Saldo Nasabah</p>
+<p class="font-headline-md text-headline-md text-text-primary tabular-nums mt-1">Rp 48.750.000</p>
+<p class="font-caption text-caption text-text-secondary mt-1">Akumulasi tabungan aktif</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</div>
+</div>
+</section>
+<!-- Search, Filter & Primary Action Panel -->
+<section class="bg-card-surface rounded-xl border border-border-subtle card-shadow p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="search-input" oninput="filterMembers()" placeholder="Cari nama, nomor anggota, atau telepon..." type="text"/>
+</div>
+<!-- Status Filter -->
+<div class="flex items-center gap-2">
+<label class="font-label-md text-label-md text-text-secondary whitespace-nowrap" for="status-filter">Status:</label>
+<select class="h-10 px-3 rounded-lg bg-card-surface border border-border-subtle font-body-md text-body-md text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="status-filter" onchange="filterMembers()">
+<option value="Semua">Semua</option>
+<option value="Aktif">Aktif</option>
+<option value="Nonaktif">Nonaktif</option>
+</select>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="h-10 px-4 rounded-lg bg-secondary hover:bg-primary-container text-on-secondary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-200 shrink-0" onclick="openAddModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Tambah Nasabah</span>
+</button>
+</section>
+<!-- Two-Column Layout: Table (7 cols) + Detail Panel (5 cols) -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Daftar Nasabah Table -->
+<div class="xl:col-span-7 bg-card-surface rounded-xl border border-border-subtle card-shadow overflow-hidden">
+<div class="px-5 py-4 border-b border-border-subtle flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Daftar Nasabah</h2>
+<span class="font-caption text-caption text-text-secondary" id="member-count">Menampilkan 5 nasabah</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle">
+<th class="py-3 px-4 font-label-md text-label-md text-text-secondary uppercase">Nomor Anggota</th>
+<th class="py-3 px-4 font-label-md text-label-md text-text-secondary uppercase">Nama</th>
+<th class="py-3 px-4 font-label-md text-label-md text-text-secondary uppercase">Nomor Telepon</th>
+<th class="py-3 px-4 font-label-md text-label-md text-text-secondary uppercase">Tanggal Bergabung</th>
+<th class="py-3 px-4 font-label-md text-label-md text-text-secondary uppercase">Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-text-secondary uppercase text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle" id="member-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Detail Nasabah Terpilih -->
+<aside class="xl:col-span-5 bg-card-surface rounded-xl border border-border-subtle card-shadow p-5 space-y-5">
+<!-- Profile Header -->
+<div class="flex items-start justify-between gap-4 pb-4 border-b border-border-subtle">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-title-lg text-title-lg shrink-0" id="detail-initials">BS</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-text-primary" id="detail-name">Budi Santoso</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-status-approved-bg text-status-approved-text" id="detail-status-badge">Aktif</span>
+</div>
+<p class="font-caption text-caption text-text-secondary mt-0.5" id="detail-id">BS-2024-001</p>
+</div>
+</div>
+</div>
+<!-- Saldo Saat Ini Card -->
+<div class="rounded-xl bg-primary-container p-4 text-on-primary flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-primary-container">Saldo Saat Ini</p>
+<p class="font-headline-md text-headline-md tabular-nums mt-0.5" id="detail-balance">Rp 1.450.000</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+</div>
+<!-- Profil Lengkap -->
+<div class="space-y-2.5">
+<h4 class="font-label-lg text-label-lg text-text-primary">Profil Lengkap</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-page-bg rounded-lg p-3.5 border border-border-subtle">
+<div>
+<span class="font-caption text-caption text-text-secondary block">Nomor Telepon</span>
+<span class="font-body-md text-body-md text-text-primary font-medium" id="detail-phone">0812-3456-7890</span>
+</div>
+<div>
+<span class="font-caption text-caption text-text-secondary block">Tanggal Bergabung</span>
+<span class="font-body-md text-body-md text-text-primary font-medium" id="detail-join">12 Jan 2024</span>
+</div>
+<div class="sm:col-span-2">
+<span class="font-caption text-caption text-text-secondary block">Alamat</span>
+<span class="font-body-md text-body-md text-text-primary font-medium" id="detail-address">Jl. Melati No. 14, RT 03/RW 05, Kel. Sukamaju</span>
+</div>
+</div>
+</div>
+<!-- Riwayat Transaksi Terbaru -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h4 class="font-label-lg text-label-lg text-text-primary">Riwayat Transaksi Terbaru</h4>
+<a class="font-label-md text-label-md text-secondary hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="space-y-2.5" id="detail-transactions">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Danger Action -->
+<div class="pt-3 border-t border-border-subtle">
+<button class="w-full h-10 px-4 rounded-lg bg-danger hover:bg-error text-on-error font-label-lg text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-200" id="deactivate-btn" onclick="toggleMemberStatus()" type="button">
+<span class="material-symbols-outlined text-[20px]">person_off</span>
+<span id="deactivate-btn-text">Nonaktifkan Nasabah</span>
+</button>
+</div>
+</aside>
+</section>
+</main>
+</div>
+<!-- Add Member Modal -->
+<div class="fixed inset-0 bg-text-primary/40 z-50 hidden items-center justify-center p-4" id="add-modal">
+<div class="bg-card-surface rounded-xl border border-border-subtle max-w-md w-full p-6 space-y-4 shadow-xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Tambah Nasabah Baru</h3>
+<button class="text-text-secondary hover:text-text-primary" onclick="closeAddModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-3.5" onsubmit="handleAddMember(event)">
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1">Nama Lengkap</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="new-name" placeholder="Contoh: Dewi Lestari" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1">Nomor Telepon</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="new-phone" placeholder="0812-xxxx-xxxx" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-primary mb-1">Alamat</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-secondary" id="new-address" placeholder="Alamat lengkap" required="" type="text"/>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="h-10 px-4 rounded-lg bg-card-surface border border-border-subtle text-text-primary font-label-lg text-label-lg hover:bg-page-bg" onclick="closeAddModal()" type="button">Batal</button>
+<button class="h-10 px-4 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-primary-container" type="submit">Simpan Nasabah</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const members = [
+      {
+        id: "BS-2024-001",
+        name: "Budi Santoso",
+        initials: "BS",
+        phone: "0812-3456-7890",
+        joinDate: "12 Jan 2024",
+        status: "Aktif",
+        balance: "Rp 1.450.000",
+        address: "Jl. Melati No. 14, RT 03/RW 05, Kel. Sukamaju",
+        transactions: [
+          { type: "Setoran Plastik PET (4,5 kg)", date: "18 Feb 2025", amount: "+ Rp 22.500", positive: true },
+          { type: "Setoran Kardus Bekas (8,0 kg)", date: "10 Feb 2025", amount: "+ Rp 24.000", positive: true },
+          { type: "Penarikan Saldo Tunai", date: "02 Feb 2025", amount: "- Rp 150.000", positive: false }
+        ]
+      },
+      {
+        id: "BS-2024-002",
+        name: "Siti Aminah",
+        initials: "SA",
+        phone: "0813-9876-5432",
+        joinDate: "19 Jan 2024",
+        status: "Aktif",
+        balance: "Rp 2.180.000",
+        address: "Jl. Kenanga No. 8, RT 01/RW 02, Kel. Sukamaju",
+        transactions: [
+          { type: "Setoran Kaleng Aluminium (3,2 kg)", date: "19 Feb 2025", amount: "+ Rp 48.000", positive: true },
+          { type: "Setoran Kertas HVS (6,0 kg)", date: "11 Feb 2025", amount: "+ Rp 21.000", positive: true }
+        ]
+      },
+      {
+        id: "BS-2024-003",
+        name: "Ahmad Fauzi",
+        initials: "AF",
+        phone: "0856-1122-3344",
+        joinDate: "05 Feb 2024",
+        status: "Aktif",
+        balance: "Rp 875.000",
+        address: "Jl. Mawar Blok C2, RT 04/RW 01, Kel. Harapan",
+        transactions: [
+          { type: "Setoran Botol Kaca (5,0 kg)", date: "15 Feb 2025", amount: "+ Rp 15.000", positive: true },
+          { type: "Penarikan Saldo Transfer", date: "01 Feb 2025", amount: "- Rp 100.000", positive: false }
+        ]
+      },
+      {
+        id: "BS-2024-004",
+        name: "Rina Wijaya",
+        initials: "RW",
+        phone: "0819-4455-6677",
+        joinDate: "22 Mar 2024",
+        status: "Nonaktif",
+        balance: "Rp 120.000",
+        address: "Jl. Anggrek No. 27, RT 02/RW 04, Kel. Harapan",
+        transactions: [
+          { type: "Setoran Plastik Campur (2,0 kg)", date: "10 Nov 2024", amount: "+ Rp 8.000", positive: true }
+        ]
+      },
+      {
+        id: "BS-2024-005",
+        name: "Hendra Kusuma",
+        initials: "HK",
+        phone: "0821-7788-9900",
+        joinDate: "14 Apr 2024",
+        status: "Aktif",
+        balance: "Rp 3.040.000",
+        address: "Jl. Flamboyan No. 5, RT 05/RW 03, Kel. Sukamaju",
+        transactions: [
+          { type: "Setoran Besi Tua (10,0 kg)", date: "20 Feb 2025", amount: "+ Rp 55.000", positive: true },
+          { type: "Setoran Kardus Bekas (12,0 kg)", date: "12 Feb 2025", amount: "+ Rp 36.000", positive: true }
+        ]
+      }
+    ];
+
+    let selectedId = "BS-2024-001";
+
+    function renderTable(filteredList) {
+      const tbody = document.getElementById("member-table-body");
+      const countEl = document.getElementById("member-count");
+      countEl.textContent = `Menampilkan ${filteredList.length} nasabah`;
+
+      tbody.innerHTML = filteredList.map(m => {
+        const isSelected = m.id === selectedId;
+        const badgeClass = m.status === "Aktif"
+          ? "bg-status-approved-bg text-status-approved-text"
+          : "bg-status-inactive-bg text-status-inactive-text";
+        const rowBg = isSelected ? "bg-surface-container-low/60" : "hover:bg-page-bg";
+
+        return `
+          <tr class="${rowBg} transition-colors cursor-pointer" onclick="selectMember('${m.id}')">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-text-primary whitespace-nowrap">${m.id}</td>
+            <td class="py-3.5 px-4 font-body-md text-body-md text-text-primary font-medium whitespace-nowrap">${m.name}</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-text-secondary whitespace-nowrap">${m.phone}</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-text-secondary whitespace-nowrap">${m.joinDate}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md ${badgeClass}">${m.status}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button type="button" onclick="event.stopPropagation(); selectMember('${m.id}')" class="h-8 px-3 rounded-lg bg-card-surface border border-border-subtle font-label-md text-label-md text-text-primary hover:bg-page-bg transition-colors">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function selectMember(id) {
+      selectedId = id;
+      const m = members.find(item => item.id === id);
+      if (!m) return;
+
+      document.getElementById("detail-initials").textContent = m.initials;
+      document.getElementById("detail-name").textContent = m.name;
+      document.getElementById("detail-id").textContent = m.id;
+      document.getElementById("detail-balance").textContent = m.balance;
+      document.getElementById("detail-phone").textContent = m.phone;
+      document.getElementById("detail-join").textContent = m.joinDate;
+      document.getElementById("detail-address").textContent = m.address;
+
+      const badge = document.getElementById("detail-status-badge");
+      badge.textContent = m.status;
+      badge.className = m.status === "Aktif"
+        ? "inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-status-approved-bg text-status-approved-text"
+        : "inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-status-inactive-bg text-status-inactive-text";
+
+      const btnText = document.getElementById("deactivate-btn-text");
+      btnText.textContent = m.status === "Aktif" ? "Nonaktifkan Nasabah" : "Aktifkan Nasabah";
+
+      const txContainer = document.getElementById("detail-transactions");
+      txContainer.innerHTML = m.transactions.map(tx => `
+        <div class="flex items-center justify-between p-3 rounded-lg bg-page-bg border border-border-subtle">
+          <div>
+            <p class="font-body-sm text-body-sm text-text-primary font-medium">${tx.type}</p>
+            <p class="font-caption text-caption text-text-secondary">${tx.date}</p>
+          </div>
+          <span class="font-label-md text-label-md tabular-nums ${tx.positive ? 'text-status-approved-text' : 'text-danger'}">${tx.amount}</span>
+        </div>
+      `).join("");
+
+      filterMembers();
+    }
+
+    function filterMembers() {
+      const query = document.getElementById("search-input").value.toLowerCase();
+      const status = document.getElementById("status-filter").value;
+
+      const filtered = members.filter(m => {
+        const matchesQuery = m.name.toLowerCase().includes(query) || m.id.toLowerCase().includes(query) || m.phone.toLowerCase().includes(query);
+        const matchesStatus = status === "Semua" || m.status === status;
+        return matchesQuery && matchesStatus;
+      });
+
+      renderTable(filtered);
+    }
+
+    function toggleMemberStatus() {
+      const m = members.find(item => item.id === selectedId);
+      if (!m) return;
+      m.status = m.status === "Aktif" ? "Nonaktif" : "Aktif";
+      selectMember(m.id);
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("mobile-backdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    function openAddModal() {
+      const modal = document.getElementById("add-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById("add-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleAddMember(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-name").value.trim();
+      const phone = document.getElementById("new-phone").value.trim();
+      const address = document.getElementById("new-address").value.trim();
+      const num = String(members.length + 1).padStart(3, "0");
+      const initials = name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+
+      const newMember = {
+        id: `BS-2025-${num}`,
+        name,
+        initials,
+        phone,
+        joinDate: "21 Feb 2025",
+        status: "Aktif",
+        balance: "Rp 0",
+        address,
+        transactions: []
+      };
+
+      members.unshift(newMember);
+      selectedId = newMember.id;
+      closeAddModal();
+      e.target.reset();
+      selectMember(newMember.id);
+    }
+
+    // Initial render
+    selectMember(selectedId);
+  </script>
+</body></html>

@@ -48,11 +48,12 @@ Respons gagal tetap memakai `success:false`, `message`, dan `meta`. `doGet` seng
 
 ### Aksi
 
-Semua aksi di bawah selain `auth.login` memerlukan token valid di body. Token HMAC berlaku 12 jam; peran dibaca ulang dari sheet `Users` pada setiap request, jadi klaim peran dari klien tidak dipercaya.
+Semua aksi di bawah selain `auth.login` dan `auth.register` memerlukan token valid di body. Token HMAC berlaku 12 jam; peran dibaca ulang dari sheet `Users` pada setiap request, jadi klaim peran dari klien tidak dipercaya.
 
 | Action | Akses | Data penting |
 |---|---|---|
-| `auth.login` | Publik | `identifier` (telepon atau nomor anggota), `pin` |
+| `auth.login` | Publik | `identifier` (email, telepon, atau nomor anggota), `pin` |
+| `auth.register` | Publik | `name`, `method:"email"|"phone"`, `identifier`, `pin` |
 | `auth.me`, `auth.logout`, `app.boot` | Semua peran | — |
 | `dashboard.summary` | Admin, petugas, nasabah | `from`, `to`; nasabah hanya melihat saldo/aktivitasnya |
 | `members.list`, `members.get` | Semua peran sesuai kepemilikan | `search`, `limit`, `offset`, `memberId`; email hanya untuk admin/nasabah pemilik. Petugas hanya mendapat alamat melalui `members.get` dengan `includeAddress:true` dan alasan akses (dicatat audit) |
@@ -82,6 +83,8 @@ Semua aksi di bawah selain `auth.login` memerlukan token valid di body. Token HM
 `members.list`, `prices.list`, dan `transactions.list` memakai cache ScriptCache berversi dengan TTL 60 detik. Kunci hasil mencakup identitas sesi/peran, filter, dan halaman; token maupun rahasia tidak dicache. Perubahan data terkait menaikkan versi cache. Jika CacheService gagal atau hasil terlalu besar untuk dicache, backend tetap mengembalikan hasil lengkap dari Sheets.
 
 Pada instalasi baru, sheet `Members` memiliki kolom `Email` di bagian akhir. Untuk instalasi lama, tambahkan header `Email` sebagai kolom terakhir pada sheet `Members` (tanpa mengubah baris data) sebelum menjalankan versi kode ini; setup sengaja menolak perubahan header otomatis.
+
+Pendaftaran publik membuat profil nasabah dan akun aktif secara langsung. PIN disimpan sebagai hash bersalt; pendaftaran email/telepon belum memakai OTP sehingga kontak tidak dianggap terverifikasi. Akun dapat masuk menggunakan email/telepon yang didaftarkan atau nomor anggota, bersama PIN.
 
 Setoran dan penarikan baru berstatus `Menunggu`. Saldo hanya menghitung yang `Disetujui`; review setoran/penarikan menggunakan lock, dan penarikan dicek kembali terhadap saldo saat disetujui. Wajibkan `idempotencyKey` unik untuk mencegah duplikasi saat klien mengulang request.
 

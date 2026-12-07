@@ -93,6 +93,7 @@ function dispatch_(body) {
   var action = String(body.action || '');
   var data = body.data && Object.prototype.toString.call(body.data) === '[object Object]' ? body.data : {};
   if (action === 'auth.login') return login_(data);
+  if (action === 'auth.register') return register_(data);
   if (action === 'auth.me') return authMe_(body.token);
   if (action === 'auth.logout') return logout_(body.token);
   if (action === 'app.boot') return appBoot_(body.token);
@@ -308,15 +309,19 @@ function findBy_(name, field, value, maxRows) {
 function findUserByIdentifier_(identifier) {
   var normalized = String(identifier || '').trim().toLowerCase();
   var phone = /^[+\d()\s-]+$/.test(String(identifier || '')) ? normalizePhone_(identifier) : '';
+  var email = normalized.indexOf('@') >= 0 ? normalizeEmail_(identifier) : '';
   var users = objects_('Users', 5000);
   for (var i = 0; i < users.length; i++) {
     if (phone && normalizePhone_(users[i].Phone) === phone) return users[i];
   }
   var members = objects_('Members', BATAS_BARIS_DATA);
   for (var j = 0; j < members.length; j++) {
-    if (String(members[j].MemberNo || '').trim().toLowerCase() === normalized && members[j].UserID) {
+    if ((email && String(members[j].Email || '').trim().toLowerCase() === email) ||
+        String(members[j].MemberNo || '').trim().toLowerCase() === normalized) {
+      if (!members[j].UserID && !members[j].MemberID) continue;
       for (var u = 0; u < users.length; u++) {
-        if (String(users[u].UserID) === String(members[j].UserID)) return users[u];
+        if (members[j].UserID && String(users[u].UserID) === String(members[j].UserID) ||
+            members[j].MemberID && String(users[u].MemberID) === String(members[j].MemberID)) return users[u];
       }
     }
   }
@@ -385,9 +390,9 @@ function publicUser_(user) {
 }
 
 function login_(data) {
-  var identifier = asText_(data.identifier || data.phone || data.memberNo, 80, 'Login');
+  var identifier = asText_(data.identifier || data.phone || data.memberNo, 254, 'Login');
   var pin = String(data.pin || '');
-  if (!identifier || !/^\d{6,12}$/.test(pin)) publicError_('Nomor anggota/telepon dan PIN tidak valid.');
+  if (!identifier || !/^\d{6,12}$/.test(pin)) publicError_('Email, nomor anggota/telepon, dan PIN tidak valid.');
   var throttleKey = 'login_' + Utilities.base64EncodeWebSafe(
     Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, identifier.toLowerCase())
   ).replace(/=+$/, '').slice(0, 32);
@@ -413,6 +418,94 @@ function login_(data) {
     exp: now + SESI_MILIDETIK
   });
   return { token: token, expiresAt: new Date(now + SESI_MILIDETIK).toISOString(), user: publicUser_(user) };
+}
+
+function register_(data) {
+  var name = asText_(data.name, 120, 'Nama');
+  var method = String(data.method || '').toLowerCase();
+  var identifier = asText_(data.identifier, 254, method === 'email' ? 'Email' : 'Nomor telepon');
+  var pin = String(data.pin || '');
+  var email = method === 'email' ? normalizeEmail_(identifier) : '';
+  var phone = method === 'phone' ? normalizePhone_(identifier) : '';
+  if (!name || !/^\d{6,12}$/.test(pin) || !['email', 'phone'].includes(method) ||
+      !(email || phone)) {
+    publicError_('Nama, email atau nomor telepon, dan PIN 6–12 angka wajib diisi dengan benar.');
+  }
+  var throttleKey = 'register_' + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, identifier.toLowerCase())
+  ).replace(/=+$/, '').slice(0, 32);
+  var cache = CacheService.getScriptCache();
+  var attempts = Number(cache.get(throttleKey) || 0);
+  if (attempts >= 3) publicError_('Terlalu banyak percobaan pendaftaran. Coba lagi dalam satu jam.');
+  cache.put(throttleKey, String(attempts + 1), 3600);
+
+  var result = lockRun_(function () {
+    var users = objects_('Users', 5000);
+    var members = objects_('Members', BATAS_BARIS_DATA);
+    if (phone && (users.some(function (user) {
+      return user.Phone && normalizePhone_(user.Phone) === phone;
+    }) || members.some(function (member) {
+      return member.Phone && normalizePhone_(member.Phone) === phone;
+    }))) publicError_('Nomor telepon sudah terdaftar.');
+    if (email && members.some(function (member) {
+      return String(member.Email || '').trim().toLowerCase() === email;
+    })) publicError_('Email sudah terdaftar.');
+
+    var memberNo;
+    do {
+      memberNo = 'BS-' + Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase();
+    } while (members.some(function (member) {
+      return String(member.MemberNo || '').toUpperCase() === memberNo;
+    }));
+
+    var now = nowIso_();
+    var memberId = newId_('MBR');
+    var userId = newId_('USR');
+    var member = {
+      MemberID: memberId,
+      UserID: '',
+      MemberNo: memberNo,
+      FullName: name,
+      Phone: phone,
+      Address: '',
+      JoinedAt: now,
+      Status: 'Aktif',
+      ConsentWA: 'TIDAK',
+      ConsentEmail: 'TIDAK',
+      ConsentWAAt: '',
+      ConsentEmailAt: '',
+      CreatedAt: now,
+      UpdatedAt: now,
+      Email: email
+    };
+    var credentials = editorOnlyPinHash_(pin);
+    var user = {
+      UserID: userId,
+      FullName: name,
+      Phone: phone,
+      PINHash: credentials.hash,
+      PINSalt: credentials.salt,
+      Role: 'nasabah',
+      Status: 'Aktif',
+      MemberID: memberId,
+      CreatedAt: now,
+      UpdatedAt: now
+    };
+    appendRows_('Members', [toRow_('Members', member)]);
+    appendRows_('Users', [toRow_('Users', user)]);
+    updateFields_('Members', findBy_('Members', 'MemberID', memberId, BATAS_BARIS_DATA)._row, {
+      UserID: userId,
+      UpdatedAt: nowIso_()
+    });
+    member.UserID = userId;
+    syncCrmMember_(member);
+    bumpCache_('members');
+    bumpCache_('dashboard');
+    audit_(null, 'SELF_REGISTER', 'Users', userId, '', { role: 'nasabah' });
+    return login_({ identifier: identifier, pin: pin });
+  });
+  cache.remove(throttleKey);
+  return result;
 }
 
 function requireSession_(token) {

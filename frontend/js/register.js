@@ -10,14 +10,12 @@
       const submitBtn = form && form.querySelector('button[type="submit"]');
       if (!form || !submitBtn || document.getElementById('btn-toggle-register')) return;
 
-      // Tambahkan tombol "Belum punya akun? Daftar di sini" di bawah form login
       const toggleWrap = document.createElement('div');
       toggleWrap.style.cssText = 'margin-top:14px;text-align:center;font-size:13px;';
       toggleWrap.innerHTML =
         'Belum punya akun? <button type="button" id="btn-toggle-register" style="background:none;border:none;color:#1b4332;font-weight:700;cursor:pointer;text-decoration:underline;">Daftar di sini</button>';
       form.appendChild(toggleWrap);
 
-      // Buat modal / form pendaftaran
       const modal = document.createElement('div');
       modal.id = 'register-modal';
       modal.style.cssText =
@@ -76,17 +74,18 @@
 
         try {
           const endpoint =
-            (window.BankSampahConfig && (window.BankSampahConfig.apiUrl || window.BankSampahConfig.endpoint || window.BankSampahConfig.scriptUrl)) ||
-            (window.BankSampahAPI && window.BankSampahAPI.baseUrl);
+            (window.BankSampahConfig && (window.BankSampahConfig.GAS_URL || window.BankSampahConfig.apiUrl || window.BankSampahConfig.endpoint)) ||
+            'https://script.google.com/macros/s/AKfycbxqUF9OmmWxTPA0GkDFIYsEYdZ0XV32oiKMAf5gKYVpc8s_ZSLh9RU_DR8En_OtBKGm/exec';
 
           const res = await fetch(endpoint, {
             method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
           const json = await res.json();
 
           if (json.success || json.status === 'success') {
-            alert('Pendaftaran berhasil! ID Nasabah Anda: ' + (json.data?.user?.memberId || '-') + '. Silakan masuk menggunakan Nama/No HP dan PIN Anda.');
+            alert('Pendaftaran berhasil! ID Nasabah Anda: ' + (json.data?.user?.memberId || '-') + '. Silakan masuk.');
             modal.style.display = 'none';
             document.getElementById('form-register').reset();
           } else {
